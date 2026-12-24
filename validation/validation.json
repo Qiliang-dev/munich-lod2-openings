@@ -1,0 +1,1832 @@
+[
+ {
+  "path": "data/base/690_5334.city.json",
+  "bytes": 24923737,
+  "own": {
+   "buildings": 1565,
+   "valid": 1559,
+   "faults": {
+    "not closed": 6
+   },
+   "with_faults": {
+    "DEBY_LOD2_4905225": [
+     "not closed"
+    ],
+    "DEBY_LOD2_4905986": [
+     "not closed"
+    ],
+    "DEBY_LOD2_4906289": [
+     "not closed"
+    ],
+    "DEBY_LOD2_4906363": [
+     "not closed"
+    ],
+    "DEBY_LOD2_4906596": [
+     "not closed"
+    ],
+    "DEBY_LOD2_4906605": [
+     "not closed"
+    ]
+   },
+   "openings": 82426,
+   "openings_by_kind": [
+    {
+     "type": "Door",
+     "kind": "door",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 1011
+    },
+    {
+     "type": "Door",
+     "kind": "door_tall",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 317
+    },
+    {
+     "type": "Door",
+     "kind": "garage",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 181
+    },
+    {
+     "type": "Window",
+     "kind": "casement2",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 29431
+    },
+    {
+     "type": "Window",
+     "kind": "casement3",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 19438
+    },
+    {
+     "type": "Window",
+     "kind": "cellar",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 5061
+    },
+    {
+     "type": "Window",
+     "kind": "church",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 35
+    },
+    {
+     "type": "Window",
+     "kind": "cross",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 13774
+    },
+    {
+     "type": "Window",
+     "kind": "french",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 6110
+    },
+    {
+     "type": "Window",
+     "kind": "office",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 6051
+    },
+    {
+     "type": "Window",
+     "kind": "shop",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 358
+    },
+    {
+     "type": "Window",
+     "kind": "stair",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 659
+    }
+   ]
+  },
+  "cjval": {
+   "valid": true,
+   "report": "=== json_syntax ===\nok\n=== schema ===\nok\n=== extensions ===\nok\n=== parents_children_consistency ===\nok\n=== wrong_vertex_index ===\nok\n=== semantics_arrays ===\nok\n=== textures ===\nok\n=== materials ===\nok\n=== extra_root_properties ===\nok\n=== duplicate_vertices ===\nok\n=== unused_vertices ===\nok\n\n============= SUMMARY =============\n✅ File is valid\n===================================\n"
+  },
+  "val3dity": {
+   "program": "val3dity 2.7.0",
+   "buildings": 1565,
+   "valid": 1552,
+   "codes": {
+    "204": 7,
+    "303": 6
+   },
+   "wrong": {
+    "DEBY_LOD2_4905225": [
+     303
+    ],
+    "DEBY_LOD2_4905582": [
+     204
+    ],
+    "DEBY_LOD2_4905986": [
+     303
+    ],
+    "DEBY_LOD2_4906036": [
+     204
+    ],
+    "DEBY_LOD2_4906087": [
+     204
+    ],
+    "DEBY_LOD2_4906096": [
+     204
+    ],
+    "DEBY_LOD2_4906103": [
+     204
+    ],
+    "DEBY_LOD2_4906289": [
+     303
+    ],
+    "DEBY_LOD2_4906363": [
+     303
+    ],
+    "DEBY_LOD2_4906396": [
+     204
+    ],
+    "DEBY_LOD2_4906596": [
+     303
+    ],
+    "DEBY_LOD2_4906605": [
+     303
+    ],
+    "DEBY_LOD2_4906887": [
+     204
+    ]
+   }
+  },
+  "val3dity_without_openings": {
+   "program": "val3dity 2.7.0",
+   "buildings": 1565,
+   "valid": 1553,
+   "codes": {
+    "204": 6,
+    "303": 6
+   },
+   "wrong": {
+    "DEBY_LOD2_4905225": [
+     303
+    ],
+    "DEBY_LOD2_4905400": [
+     204
+    ],
+    "DEBY_LOD2_4905582": [
+     204
+    ],
+    "DEBY_LOD2_4905986": [
+     303
+    ],
+    "DEBY_LOD2_4906087": [
+     204
+    ],
+    "DEBY_LOD2_4906096": [
+     204
+    ],
+    "DEBY_LOD2_4906103": [
+     204
+    ],
+    "DEBY_LOD2_4906289": [
+     303
+    ],
+    "DEBY_LOD2_4906363": [
+     303
+    ],
+    "DEBY_LOD2_4906596": [
+     303
+    ],
+    "DEBY_LOD2_4906605": [
+     303
+    ],
+    "DEBY_LOD2_4906887": [
+     204
+    ]
+   }
+  },
+  "made_wrong_by_openings": [
+   "DEBY_LOD2_4906036",
+   "DEBY_LOD2_4906396"
+  ]
+ },
+ {
+  "path": "data/base/690_5335.city.json",
+  "bytes": 20466143,
+  "own": {
+   "buildings": 940,
+   "valid": 937,
+   "faults": {
+    "face not flat": 3
+   },
+   "with_faults": {
+    "DEBY_LOD2_104592174": [
+     "face not flat"
+    ],
+    "DEBY_LOD2_42761007": [
+     "face not flat"
+    ],
+    "DEBY_LOD2_4907705": [
+     "face not flat"
+    ]
+   },
+   "openings": 69413,
+   "openings_by_kind": [
+    {
+     "type": "Door",
+     "kind": "door",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 687
+    },
+    {
+     "type": "Door",
+     "kind": "door_tall",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 167
+    },
+    {
+     "type": "Door",
+     "kind": "garage",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 90
+    },
+    {
+     "type": "Window",
+     "kind": "casement2",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 21649
+    },
+    {
+     "type": "Window",
+     "kind": "casement3",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 23562
+    },
+    {
+     "type": "Window",
+     "kind": "cellar",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 3441
+    },
+    {
+     "type": "Window",
+     "kind": "church",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 22
+    },
+    {
+     "type": "Window",
+     "kind": "cross",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 8866
+    },
+    {
+     "type": "Window",
+     "kind": "french",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 6557
+    },
+    {
+     "type": "Window",
+     "kind": "office",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 3895
+    },
+    {
+     "type": "Window",
+     "kind": "shop",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 118
+    },
+    {
+     "type": "Window",
+     "kind": "stair",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 359
+    }
+   ]
+  },
+  "cjval": {
+   "valid": true,
+   "report": "=== json_syntax ===\nok\n=== schema ===\nok\n=== extensions ===\nok\n=== parents_children_consistency ===\nok\n=== wrong_vertex_index ===\nok\n=== semantics_arrays ===\nok\n=== textures ===\nok\n=== materials ===\nok\n=== extra_root_properties ===\nok\n=== duplicate_vertices ===\nok\n=== unused_vertices ===\nok\n\n============= SUMMARY =============\n✅ File is valid\n===================================\n"
+  },
+  "val3dity": {
+   "program": "val3dity 2.7.0",
+   "buildings": 940,
+   "valid": 935,
+   "codes": {
+    "203": 1,
+    "204": 3,
+    "306": 1
+   },
+   "wrong": {
+    "DEBY_LOD2_42761007": [
+     203
+    ],
+    "DEBY_LOD2_4907461": [
+     204
+    ],
+    "DEBY_LOD2_4907747": [
+     204
+    ],
+    "DEBY_LOD2_4907925": [
+     204
+    ],
+    "DEBY_LOD2_4908022": [
+     306
+    ]
+   }
+  },
+  "val3dity_without_openings": {
+   "program": "val3dity 2.7.0",
+   "buildings": 940,
+   "valid": 933,
+   "codes": {
+    "203": 1,
+    "204": 6
+   },
+   "wrong": {
+    "DEBY_LOD2_42761007": [
+     203
+    ],
+    "DEBY_LOD2_4905378": [
+     204
+    ],
+    "DEBY_LOD2_4907447": [
+     204
+    ],
+    "DEBY_LOD2_4907461": [
+     204
+    ],
+    "DEBY_LOD2_4907469": [
+     204
+    ],
+    "DEBY_LOD2_4907925": [
+     204
+    ],
+    "DEBY_LOD2_4908022": [
+     204
+    ]
+   }
+  },
+  "made_wrong_by_openings": [
+   "DEBY_LOD2_4907747"
+  ]
+ },
+ {
+  "path": "data/base/691_5334.city.json",
+  "bytes": 30514210,
+  "own": {
+   "buildings": 2079,
+   "valid": 2072,
+   "faults": {
+    "not closed": 7
+   },
+   "with_faults": {
+    "DEBY_LOD2_4954936": [
+     "not closed"
+    ],
+    "DEBY_LOD2_4955045": [
+     "not closed"
+    ],
+    "DEBY_LOD2_4956889": [
+     "not closed"
+    ],
+    "DEBY_LOD2_4957377": [
+     "not closed"
+    ],
+    "DEBY_LOD2_4957608": [
+     "not closed"
+    ],
+    "DEBY_LOD2_4957647": [
+     "not closed"
+    ],
+    "DEBY_LOD2_4958343": [
+     "not closed"
+    ]
+   },
+   "openings": 95640,
+   "openings_by_kind": [
+    {
+     "type": "Door",
+     "kind": "door",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 1403
+    },
+    {
+     "type": "Door",
+     "kind": "door_tall",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 459
+    },
+    {
+     "type": "Door",
+     "kind": "garage",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 208
+    },
+    {
+     "type": "Window",
+     "kind": "casement2",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 36997
+    },
+    {
+     "type": "Window",
+     "kind": "casement3",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 18292
+    },
+    {
+     "type": "Window",
+     "kind": "cellar",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 7587
+    },
+    {
+     "type": "Window",
+     "kind": "church",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 265
+    },
+    {
+     "type": "Window",
+     "kind": "cross",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 20109
+    },
+    {
+     "type": "Window",
+     "kind": "french",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 4373
+    },
+    {
+     "type": "Window",
+     "kind": "office",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 4173
+    },
+    {
+     "type": "Window",
+     "kind": "shop",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 528
+    },
+    {
+     "type": "Window",
+     "kind": "stair",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 1246
+    }
+   ]
+  },
+  "cjval": {
+   "valid": true,
+   "report": "=== json_syntax ===\nok\n=== schema ===\nok\n=== extensions ===\nok\n=== parents_children_consistency ===\nok\n=== wrong_vertex_index ===\nok\n=== semantics_arrays ===\nok\n=== textures ===\nok\n=== materials ===\nok\n=== extra_root_properties ===\nok\n=== duplicate_vertices ===\nok\n=== unused_vertices ===\nok\n\n============= SUMMARY =============\n✅ File is valid\n===================================\n"
+  },
+  "val3dity": {
+   "program": "val3dity 2.7.0",
+   "buildings": 2079,
+   "valid": 2052,
+   "codes": {
+    "203": 1,
+    "204": 19,
+    "303": 7
+   },
+   "wrong": {
+    "DEBY_LOD2_107803898": [
+     204
+    ],
+    "DEBY_LOD2_108449549": [
+     204
+    ],
+    "DEBY_LOD2_108806372": [
+     203
+    ],
+    "DEBY_LOD2_4954841": [
+     204
+    ],
+    "DEBY_LOD2_4954936": [
+     303
+    ],
+    "DEBY_LOD2_4955045": [
+     303
+    ],
+    "DEBY_LOD2_4955575": [
+     204
+    ],
+    "DEBY_LOD2_4955809": [
+     204
+    ],
+    "DEBY_LOD2_4955811": [
+     204
+    ],
+    "DEBY_LOD2_4955821": [
+     204
+    ],
+    "DEBY_LOD2_4956503": [
+     204
+    ],
+    "DEBY_LOD2_4956886": [
+     204
+    ],
+    "DEBY_LOD2_4956889": [
+     303
+    ],
+    "DEBY_LOD2_4956989": [
+     204
+    ],
+    "DEBY_LOD2_4957377": [
+     303
+    ],
+    "DEBY_LOD2_4957489": [
+     204
+    ],
+    "DEBY_LOD2_4957531": [
+     204
+    ],
+    "DEBY_LOD2_4957532": [
+     204
+    ],
+    "DEBY_LOD2_4957608": [
+     303
+    ],
+    "DEBY_LOD2_4957647": [
+     303
+    ],
+    "DEBY_LOD2_4957681": [
+     204
+    ],
+    "DEBY_LOD2_4957707": [
+     204
+    ],
+    "DEBY_LOD2_4957930": [
+     204
+    ],
+    "DEBY_LOD2_4957940": [
+     204
+    ],
+    "DEBY_LOD2_4957969": [
+     204
+    ],
+    "DEBY_LOD2_4958189": [
+     204
+    ],
+    "DEBY_LOD2_4958343": [
+     303
+    ]
+   }
+  },
+  "val3dity_without_openings": {
+   "program": "val3dity 2.7.0",
+   "buildings": 2079,
+   "valid": 2051,
+   "codes": {
+    "204": 21,
+    "303": 7
+   },
+   "wrong": {
+    "DEBY_LOD2_107803898": [
+     204
+    ],
+    "DEBY_LOD2_4954841": [
+     204
+    ],
+    "DEBY_LOD2_4954936": [
+     303
+    ],
+    "DEBY_LOD2_4954942": [
+     204
+    ],
+    "DEBY_LOD2_4954946": [
+     204
+    ],
+    "DEBY_LOD2_4955045": [
+     303
+    ],
+    "DEBY_LOD2_4955498": [
+     204
+    ],
+    "DEBY_LOD2_4955575": [
+     204
+    ],
+    "DEBY_LOD2_4955809": [
+     204
+    ],
+    "DEBY_LOD2_4955811": [
+     204
+    ],
+    "DEBY_LOD2_4955821": [
+     204
+    ],
+    "DEBY_LOD2_4956886": [
+     204
+    ],
+    "DEBY_LOD2_4956889": [
+     303
+    ],
+    "DEBY_LOD2_4957377": [
+     303
+    ],
+    "DEBY_LOD2_4957487": [
+     204
+    ],
+    "DEBY_LOD2_4957489": [
+     204
+    ],
+    "DEBY_LOD2_4957531": [
+     204
+    ],
+    "DEBY_LOD2_4957532": [
+     204
+    ],
+    "DEBY_LOD2_4957608": [
+     303
+    ],
+    "DEBY_LOD2_4957640": [
+     204
+    ],
+    "DEBY_LOD2_4957643": [
+     204
+    ],
+    "DEBY_LOD2_4957647": [
+     303
+    ],
+    "DEBY_LOD2_4957681": [
+     204
+    ],
+    "DEBY_LOD2_4957707": [
+     204
+    ],
+    "DEBY_LOD2_4957930": [
+     204
+    ],
+    "DEBY_LOD2_4957940": [
+     204
+    ],
+    "DEBY_LOD2_4957969": [
+     204
+    ],
+    "DEBY_LOD2_4958343": [
+     303
+    ]
+   }
+  },
+  "made_wrong_by_openings": [
+   "DEBY_LOD2_108449549",
+   "DEBY_LOD2_108806372",
+   "DEBY_LOD2_4956503",
+   "DEBY_LOD2_4956989",
+   "DEBY_LOD2_4958189"
+  ]
+ },
+ {
+  "path": "data/base/691_5335.city.json",
+  "bytes": 21069444,
+  "own": {
+   "buildings": 913,
+   "valid": 911,
+   "faults": {
+    "face not flat": 2
+   },
+   "with_faults": {
+    "DEBY_LOD2_4958143": [
+     "face not flat"
+    ],
+    "DEBY_LOD2_4958594": [
+     "face not flat"
+    ]
+   },
+   "openings": 69063,
+   "openings_by_kind": [
+    {
+     "type": "Door",
+     "kind": "door",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 624
+    },
+    {
+     "type": "Door",
+     "kind": "door_tall",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 266
+    },
+    {
+     "type": "Door",
+     "kind": "garage",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 83
+    },
+    {
+     "type": "Window",
+     "kind": "casement2",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 20877
+    },
+    {
+     "type": "Window",
+     "kind": "casement3",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 20614
+    },
+    {
+     "type": "Window",
+     "kind": "cellar",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 3700
+    },
+    {
+     "type": "Window",
+     "kind": "church",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 101
+    },
+    {
+     "type": "Window",
+     "kind": "cross",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 12972
+    },
+    {
+     "type": "Window",
+     "kind": "french",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 5307
+    },
+    {
+     "type": "Window",
+     "kind": "office",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 3856
+    },
+    {
+     "type": "Window",
+     "kind": "shop",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 271
+    },
+    {
+     "type": "Window",
+     "kind": "stair",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 392
+    }
+   ]
+  },
+  "cjval": {
+   "valid": true,
+   "report": "=== json_syntax ===\nok\n=== schema ===\nok\n=== extensions ===\nok\n=== parents_children_consistency ===\nok\n=== wrong_vertex_index ===\nok\n=== semantics_arrays ===\nok\n=== textures ===\nok\n=== materials ===\nok\n=== extra_root_properties ===\nok\n=== duplicate_vertices ===\nok\n=== unused_vertices ===\nok\n\n============= SUMMARY =============\n✅ File is valid\n===================================\n"
+  },
+  "val3dity": {
+   "program": "val3dity 2.7.0",
+   "buildings": 913,
+   "valid": 903,
+   "codes": {
+    "203": 2,
+    "204": 7,
+    "306": 1
+   },
+   "wrong": {
+    "DEBY_LOD2_104572697": [
+     203
+    ],
+    "DEBY_LOD2_107802448": [
+     204
+    ],
+    "DEBY_LOD2_4957799": [
+     204
+    ],
+    "DEBY_LOD2_4958504": [
+     204
+    ],
+    "DEBY_LOD2_4958594": [
+     203
+    ],
+    "DEBY_LOD2_4958622": [
+     204
+    ],
+    "DEBY_LOD2_4958937": [
+     204
+    ],
+    "DEBY_LOD2_4959356": [
+     204
+    ],
+    "DEBY_LOD2_4959517": [
+     204
+    ],
+    "DEBY_LOD2_59982": [
+     306
+    ]
+   }
+  },
+  "val3dity_without_openings": {
+   "program": "val3dity 2.7.0",
+   "buildings": 913,
+   "valid": 906,
+   "codes": {
+    "203": 1,
+    "204": 5,
+    "306": 1
+   },
+   "wrong": {
+    "DEBY_LOD2_4957799": [
+     204
+    ],
+    "DEBY_LOD2_4958504": [
+     204
+    ],
+    "DEBY_LOD2_4958594": [
+     203
+    ],
+    "DEBY_LOD2_4958734": [
+     204
+    ],
+    "DEBY_LOD2_4958937": [
+     204
+    ],
+    "DEBY_LOD2_4959356": [
+     204
+    ],
+    "DEBY_LOD2_59982": [
+     306
+    ]
+   }
+  },
+  "made_wrong_by_openings": [
+   "DEBY_LOD2_104572697",
+   "DEBY_LOD2_107802448",
+   "DEBY_LOD2_4958622",
+   "DEBY_LOD2_4959517"
+  ]
+ },
+ {
+  "path": "data/osm/690_5334.city.json",
+  "bytes": 7833331,
+  "own": {
+   "buildings": 326,
+   "valid": 322,
+   "faults": {
+    "not closed": 4
+   },
+   "with_faults": {
+    "DEBY_LOD2_4905986": [
+     "not closed"
+    ],
+    "DEBY_LOD2_4906289": [
+     "not closed"
+    ],
+    "DEBY_LOD2_4906363": [
+     "not closed"
+    ],
+    "DEBY_LOD2_4906596": [
+     "not closed"
+    ]
+   },
+   "openings": 27250,
+   "openings_by_kind": [
+    {
+     "type": "ClosureSurface",
+     "kind": "passage",
+     "source": "OpenStreetMap, height by rule",
+     "confidence": 0.7,
+     "count": 166
+    },
+    {
+     "type": "ClosureSurface",
+     "kind": "passage",
+     "source": "OpenStreetMap, height read from a photo",
+     "confidence": 0.7,
+     "count": 7
+    },
+    {
+     "type": "Door",
+     "kind": "door",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 272
+    },
+    {
+     "type": "Door",
+     "kind": "door_tall",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 80
+    },
+    {
+     "type": "Window",
+     "kind": "casement2",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 9533
+    },
+    {
+     "type": "Window",
+     "kind": "casement3",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 7486
+    },
+    {
+     "type": "Window",
+     "kind": "cellar",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 717
+    },
+    {
+     "type": "Window",
+     "kind": "cross",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 4102
+    },
+    {
+     "type": "Window",
+     "kind": "french",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 2731
+    },
+    {
+     "type": "Window",
+     "kind": "office",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 857
+    },
+    {
+     "type": "Window",
+     "kind": "shop",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 61
+    },
+    {
+     "type": "Window",
+     "kind": "shop",
+     "source": "rule, beside a shop of OpenStreetMap",
+     "confidence": 0.3,
+     "count": 954
+    },
+    {
+     "type": "Window",
+     "kind": "stair",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 284
+    }
+   ]
+  },
+  "cjval": {
+   "valid": true,
+   "report": "=== json_syntax ===\nok\n=== schema ===\nok\n=== extensions ===\nok\n=== parents_children_consistency ===\nok\n=== wrong_vertex_index ===\nok\n=== semantics_arrays ===\nok\n=== textures ===\nok\n=== materials ===\nok\n=== extra_root_properties ===\nok\n=== duplicate_vertices ===\nok\n=== unused_vertices ===\nok\n\n============= SUMMARY =============\n✅ File is valid\n===================================\n"
+  },
+  "val3dity": {
+   "program": "val3dity 2.7.0",
+   "buildings": 326,
+   "valid": 320,
+   "codes": {
+    "204": 2,
+    "303": 4
+   },
+   "wrong": {
+    "DEBY_LOD2_4905986": [
+     303
+    ],
+    "DEBY_LOD2_4906087": [
+     204
+    ],
+    "DEBY_LOD2_4906096": [
+     204
+    ],
+    "DEBY_LOD2_4906289": [
+     303
+    ],
+    "DEBY_LOD2_4906363": [
+     303
+    ],
+    "DEBY_LOD2_4906596": [
+     303
+    ]
+   }
+  },
+  "val3dity_without_openings": {
+   "program": "val3dity 2.7.0",
+   "buildings": 326,
+   "valid": 319,
+   "codes": {
+    "204": 3,
+    "303": 4
+   },
+   "wrong": {
+    "DEBY_LOD2_4905400": [
+     204
+    ],
+    "DEBY_LOD2_4905986": [
+     303
+    ],
+    "DEBY_LOD2_4906087": [
+     204
+    ],
+    "DEBY_LOD2_4906096": [
+     204
+    ],
+    "DEBY_LOD2_4906289": [
+     303
+    ],
+    "DEBY_LOD2_4906363": [
+     303
+    ],
+    "DEBY_LOD2_4906596": [
+     303
+    ]
+   }
+  },
+  "made_wrong_by_openings": []
+ },
+ {
+  "path": "data/osm/690_5335.city.json",
+  "bytes": 7152115,
+  "own": {
+   "buildings": 187,
+   "valid": 185,
+   "faults": {
+    "face not flat": 2
+   },
+   "with_faults": {
+    "DEBY_LOD2_42761007": [
+     "face not flat"
+    ],
+    "DEBY_LOD2_4907705": [
+     "face not flat"
+    ]
+   },
+   "openings": 25346,
+   "openings_by_kind": [
+    {
+     "type": "ClosureSurface",
+     "kind": "passage",
+     "source": "OpenStreetMap, height by rule",
+     "confidence": 0.7,
+     "count": 144
+    },
+    {
+     "type": "ClosureSurface",
+     "kind": "passage",
+     "source": "OpenStreetMap, height read from a photo",
+     "confidence": 0.7,
+     "count": 16
+    },
+    {
+     "type": "Door",
+     "kind": "door",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 187
+    },
+    {
+     "type": "Door",
+     "kind": "door_tall",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 30
+    },
+    {
+     "type": "Window",
+     "kind": "casement2",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 9049
+    },
+    {
+     "type": "Window",
+     "kind": "casement3",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 9249
+    },
+    {
+     "type": "Window",
+     "kind": "cellar",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 676
+    },
+    {
+     "type": "Window",
+     "kind": "cross",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 1933
+    },
+    {
+     "type": "Window",
+     "kind": "french",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 2556
+    },
+    {
+     "type": "Window",
+     "kind": "office",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 726
+    },
+    {
+     "type": "Window",
+     "kind": "shop",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 31
+    },
+    {
+     "type": "Window",
+     "kind": "shop",
+     "source": "rule, beside a shop of OpenStreetMap",
+     "confidence": 0.3,
+     "count": 569
+    },
+    {
+     "type": "Window",
+     "kind": "stair",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 180
+    }
+   ]
+  },
+  "cjval": {
+   "valid": true,
+   "report": "=== json_syntax ===\nok\n=== schema ===\nok\n=== extensions ===\nok\n=== parents_children_consistency ===\nok\n=== wrong_vertex_index ===\nok\n=== semantics_arrays ===\nok\n=== textures ===\nok\n=== materials ===\nok\n=== extra_root_properties ===\nok\n=== duplicate_vertices ===\nok\n=== unused_vertices ===\nok\n\n============= SUMMARY =============\n✅ File is valid\n===================================\n"
+  },
+  "val3dity": {
+   "program": "val3dity 2.7.0",
+   "buildings": 187,
+   "valid": 185,
+   "codes": {
+    "203": 1,
+    "204": 1
+   },
+   "wrong": {
+    "DEBY_LOD2_42761007": [
+     203
+    ],
+    "DEBY_LOD2_4907461": [
+     204
+    ]
+   }
+  },
+  "val3dity_without_openings": {
+   "program": "val3dity 2.7.0",
+   "buildings": 187,
+   "valid": 183,
+   "codes": {
+    "203": 1,
+    "204": 3
+   },
+   "wrong": {
+    "DEBY_LOD2_42761007": [
+     203
+    ],
+    "DEBY_LOD2_4907447": [
+     204
+    ],
+    "DEBY_LOD2_4907461": [
+     204
+    ],
+    "DEBY_LOD2_4907469": [
+     204
+    ]
+   }
+  },
+  "made_wrong_by_openings": []
+ },
+ {
+  "path": "data/osm/691_5334.city.json",
+  "bytes": 16488248,
+  "own": {
+   "buildings": 827,
+   "valid": 822,
+   "faults": {
+    "not closed": 5
+   },
+   "with_faults": {
+    "DEBY_LOD2_4954936": [
+     "not closed"
+    ],
+    "DEBY_LOD2_4956889": [
+     "not closed"
+    ],
+    "DEBY_LOD2_4957377": [
+     "not closed"
+    ],
+    "DEBY_LOD2_4957608": [
+     "not closed"
+    ],
+    "DEBY_LOD2_4957647": [
+     "not closed"
+    ]
+   },
+   "openings": 52499,
+   "openings_by_kind": [
+    {
+     "type": "ClosureSurface",
+     "kind": "passage",
+     "source": "OpenStreetMap, height by rule",
+     "confidence": 0.7,
+     "count": 329
+    },
+    {
+     "type": "ClosureSurface",
+     "kind": "passage",
+     "source": "OpenStreetMap, height read from a photo",
+     "confidence": 0.7,
+     "count": 15
+    },
+    {
+     "type": "Door",
+     "kind": "door",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 583
+    },
+    {
+     "type": "Door",
+     "kind": "door_tall",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 272
+    },
+    {
+     "type": "Door",
+     "kind": "garage",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 20
+    },
+    {
+     "type": "Window",
+     "kind": "casement2",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 20583
+    },
+    {
+     "type": "Window",
+     "kind": "casement3",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 9871
+    },
+    {
+     "type": "Window",
+     "kind": "cellar",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 1795
+    },
+    {
+     "type": "Window",
+     "kind": "church",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 80
+    },
+    {
+     "type": "Window",
+     "kind": "cross",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 12341
+    },
+    {
+     "type": "Window",
+     "kind": "french",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 2565
+    },
+    {
+     "type": "Window",
+     "kind": "office",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 498
+    },
+    {
+     "type": "Window",
+     "kind": "shop",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 94
+    },
+    {
+     "type": "Window",
+     "kind": "shop",
+     "source": "rule, beside a shop of OpenStreetMap",
+     "confidence": 0.3,
+     "count": 2647
+    },
+    {
+     "type": "Window",
+     "kind": "stair",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 806
+    }
+   ]
+  },
+  "cjval": {
+   "valid": true,
+   "report": "=== json_syntax ===\nok\n=== schema ===\nok\n=== extensions ===\nok\n=== parents_children_consistency ===\nok\n=== wrong_vertex_index ===\nok\n=== semantics_arrays ===\nok\n=== textures ===\nok\n=== materials ===\nok\n=== extra_root_properties ===\nok\n=== duplicate_vertices ===\nok\n=== unused_vertices ===\nok\n\n============= SUMMARY =============\n✅ File is valid\n===================================\n"
+  },
+  "val3dity": {
+   "program": "val3dity 2.7.0",
+   "buildings": 827,
+   "valid": 811,
+   "codes": {
+    "204": 11,
+    "303": 5
+   },
+   "wrong": {
+    "DEBY_LOD2_107803898": [
+     204
+    ],
+    "DEBY_LOD2_4954841": [
+     204
+    ],
+    "DEBY_LOD2_4954936": [
+     303
+    ],
+    "DEBY_LOD2_4955821": [
+     204
+    ],
+    "DEBY_LOD2_4956886": [
+     204
+    ],
+    "DEBY_LOD2_4956889": [
+     303
+    ],
+    "DEBY_LOD2_4956989": [
+     204
+    ],
+    "DEBY_LOD2_4957377": [
+     303
+    ],
+    "DEBY_LOD2_4957489": [
+     204
+    ],
+    "DEBY_LOD2_4957608": [
+     303
+    ],
+    "DEBY_LOD2_4957647": [
+     303
+    ],
+    "DEBY_LOD2_4957681": [
+     204
+    ],
+    "DEBY_LOD2_4957707": [
+     204
+    ],
+    "DEBY_LOD2_4957930": [
+     204
+    ],
+    "DEBY_LOD2_4957940": [
+     204
+    ],
+    "DEBY_LOD2_4958189": [
+     204
+    ]
+   }
+  },
+  "val3dity_without_openings": {
+   "program": "val3dity 2.7.0",
+   "buildings": 827,
+   "valid": 811,
+   "codes": {
+    "204": 11,
+    "303": 5
+   },
+   "wrong": {
+    "DEBY_LOD2_107803898": [
+     204
+    ],
+    "DEBY_LOD2_4954841": [
+     204
+    ],
+    "DEBY_LOD2_4954936": [
+     303
+    ],
+    "DEBY_LOD2_4954942": [
+     204
+    ],
+    "DEBY_LOD2_4955821": [
+     204
+    ],
+    "DEBY_LOD2_4956886": [
+     204
+    ],
+    "DEBY_LOD2_4956889": [
+     303
+    ],
+    "DEBY_LOD2_4957377": [
+     303
+    ],
+    "DEBY_LOD2_4957489": [
+     204
+    ],
+    "DEBY_LOD2_4957608": [
+     303
+    ],
+    "DEBY_LOD2_4957640": [
+     204
+    ],
+    "DEBY_LOD2_4957647": [
+     303
+    ],
+    "DEBY_LOD2_4957681": [
+     204
+    ],
+    "DEBY_LOD2_4957707": [
+     204
+    ],
+    "DEBY_LOD2_4957930": [
+     204
+    ],
+    "DEBY_LOD2_4957940": [
+     204
+    ]
+   }
+  },
+  "made_wrong_by_openings": [
+   "DEBY_LOD2_4956989",
+   "DEBY_LOD2_4958189"
+  ]
+ },
+ {
+  "path": "data/osm/691_5335.city.json",
+  "bytes": 8760851,
+  "own": {
+   "buildings": 257,
+   "valid": 256,
+   "faults": {
+    "face not flat": 1
+   },
+   "with_faults": {
+    "DEBY_LOD2_4958594": [
+     "face not flat"
+    ]
+   },
+   "openings": 29747,
+   "openings_by_kind": [
+    {
+     "type": "ClosureSurface",
+     "kind": "passage",
+     "source": "OpenStreetMap, height by rule",
+     "confidence": 0.7,
+     "count": 225
+    },
+    {
+     "type": "ClosureSurface",
+     "kind": "passage",
+     "source": "OpenStreetMap, height read from a photo",
+     "confidence": 0.7,
+     "count": 20
+    },
+    {
+     "type": "Door",
+     "kind": "door",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 202
+    },
+    {
+     "type": "Door",
+     "kind": "door_tall",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 91
+    },
+    {
+     "type": "Door",
+     "kind": "garage",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 1
+    },
+    {
+     "type": "Window",
+     "kind": "casement2",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 8730
+    },
+    {
+     "type": "Window",
+     "kind": "casement3",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 10052
+    },
+    {
+     "type": "Window",
+     "kind": "cellar",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 688
+    },
+    {
+     "type": "Window",
+     "kind": "cross",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 4666
+    },
+    {
+     "type": "Window",
+     "kind": "french",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 2211
+    },
+    {
+     "type": "Window",
+     "kind": "office",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 1759
+    },
+    {
+     "type": "Window",
+     "kind": "shop",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 87
+    },
+    {
+     "type": "Window",
+     "kind": "shop",
+     "source": "rule, beside a shop of OpenStreetMap",
+     "confidence": 0.3,
+     "count": 813
+    },
+    {
+     "type": "Window",
+     "kind": "stair",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 202
+    }
+   ]
+  },
+  "cjval": {
+   "valid": true,
+   "report": "=== json_syntax ===\nok\n=== schema ===\nok\n=== extensions ===\nok\n=== parents_children_consistency ===\nok\n=== wrong_vertex_index ===\nok\n=== semantics_arrays ===\nok\n=== textures ===\nok\n=== materials ===\nok\n=== extra_root_properties ===\nok\n=== duplicate_vertices ===\nok\n=== unused_vertices ===\nok\n\n============= SUMMARY =============\n✅ File is valid\n===================================\n"
+  },
+  "val3dity": {
+   "program": "val3dity 2.7.0",
+   "buildings": 257,
+   "valid": 251,
+   "codes": {
+    "203": 1,
+    "204": 4,
+    "306": 1
+   },
+   "wrong": {
+    "DEBY_LOD2_4957799": [
+     204
+    ],
+    "DEBY_LOD2_4958594": [
+     203
+    ],
+    "DEBY_LOD2_4958622": [
+     204
+    ],
+    "DEBY_LOD2_4958937": [
+     204
+    ],
+    "DEBY_LOD2_4959356": [
+     204
+    ],
+    "DEBY_LOD2_59982": [
+     306
+    ]
+   }
+  },
+  "val3dity_without_openings": {
+   "program": "val3dity 2.7.0",
+   "buildings": 257,
+   "valid": 252,
+   "codes": {
+    "203": 1,
+    "204": 3,
+    "306": 1
+   },
+   "wrong": {
+    "DEBY_LOD2_4957799": [
+     204
+    ],
+    "DEBY_LOD2_4958594": [
+     203
+    ],
+    "DEBY_LOD2_4958937": [
+     204
+    ],
+    "DEBY_LOD2_4959356": [
+     204
+    ],
+    "DEBY_LOD2_59982": [
+     306
+    ]
+   }
+  },
+  "made_wrong_by_openings": [
+   "DEBY_LOD2_4958622"
+  ]
+ },
+ {
+  "path": "data/sample_marienplatz.city.json",
+  "bytes": 1132059,
+  "own": {
+   "buildings": 60,
+   "valid": 59,
+   "faults": {
+    "not closed": 1
+   },
+   "with_faults": {
+    "DEBY_LOD2_4956889": [
+     "not closed"
+    ]
+   },
+   "openings": 3530,
+   "openings_by_kind": [
+    {
+     "type": "Door",
+     "kind": "door",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 38
+    },
+    {
+     "type": "Door",
+     "kind": "door_tall",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 14
+    },
+    {
+     "type": "Door",
+     "kind": "garage",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 1
+    },
+    {
+     "type": "Window",
+     "kind": "casement2",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 1263
+    },
+    {
+     "type": "Window",
+     "kind": "casement3",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 1123
+    },
+    {
+     "type": "Window",
+     "kind": "cellar",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 133
+    },
+    {
+     "type": "Window",
+     "kind": "cross",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 695
+    },
+    {
+     "type": "Window",
+     "kind": "french",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 94
+    },
+    {
+     "type": "Window",
+     "kind": "office",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 84
+    },
+    {
+     "type": "Window",
+     "kind": "shop",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 42
+    },
+    {
+     "type": "Window",
+     "kind": "stair",
+     "source": "rule",
+     "confidence": 0.3,
+     "count": 43
+    }
+   ]
+  },
+  "cjval": {
+   "valid": true,
+   "report": "=== json_syntax ===\nok\n=== schema ===\nok\n=== extensions ===\nok\n=== parents_children_consistency ===\nok\n=== wrong_vertex_index ===\nok\n=== semantics_arrays ===\nok\n=== textures ===\nok\n=== materials ===\nok\n=== extra_root_properties ===\nok\n=== duplicate_vertices ===\nok\n=== unused_vertices ===\nok\n\n============= SUMMARY =============\n✅ File is valid\n===================================\n"
+  },
+  "val3dity": {
+   "program": "val3dity 2.7.0",
+   "buildings": 60,
+   "valid": 58,
+   "codes": {
+    "204": 1,
+    "303": 1
+   },
+   "wrong": {
+    "DEBY_LOD2_4956886": [
+     204
+    ],
+    "DEBY_LOD2_4956889": [
+     303
+    ]
+   }
+  },
+  "val3dity_without_openings": {
+   "program": "val3dity 2.7.0",
+   "buildings": 60,
+   "valid": 58,
+   "codes": {
+    "204": 1,
+    "303": 1
+   },
+   "wrong": {
+    "DEBY_LOD2_4956886": [
+     204
+    ],
+    "DEBY_LOD2_4956889": [
+     303
+    ]
+   }
+  },
+  "made_wrong_by_openings": []
+ }
+]

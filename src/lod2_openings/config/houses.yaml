@@ -1,0 +1,102 @@
+# Where windows and doors go, by class of house; lengths in metres, shares 0 to 1. What is measured and what is assumed: DATA_SHEET.md.
+confidence_rule: 0.3
+styles:
+  house:
+    top_sill_m: 1.75
+    spare_m: 0.6
+    storey_m: 2.75
+    max_storey_m: 2.85
+    column_m: 3.6
+    pitch_m: 3.8
+    margin_m: 1.4
+    gable_column_m: 4.6
+    window_w_m: [1.1, 1.5]
+    window_h_m: [1.2, 1.35]
+    share: {surround: 0.12, balcony: 0.35, cellar: 0.4}
+  mid:
+    top_sill_m: 2.35
+    spare_m: 1.6
+    storey_m: 2.9
+    max_storey_m: 3.15
+    column_m: 3.4
+    pitch_m: 3.3
+    margin_m: 1.6
+    gable_column_m: 5.0
+    window_w_m: [1.05, 1.35]
+    window_h_m: [1.3, 1.6]
+    share: {surround: 0.32, balcony: 0.55, cellar: 0.84}
+  old:
+    base_m: 0.9
+    top_m: 0.7
+    storey_m: 3.55
+    shop_storey_m: 4.1
+    column_m: 2.75
+    pitch_m: 3.0
+    margin_m: 1.35
+    gable_column_m: 3.6
+    window_w_m: [1.05, 1.2]
+    window_h_share: 0.56
+    sill_m: 0.8
+    share: {surround: 0.85, balcony: 0.3, cellar: 0.6}
+  late:
+    base_m: 0.5
+    top_m: 0.5
+    storey_m: 2.8
+    column_m: 3.5
+    pitch_m: 3.6
+    margin_m: 1.5
+    gable_column_m: 6.0
+    window_w_m: [1.5, 2.2]
+    window_h_m: [1.35, 1.45]
+    sill_m: 0.9
+    share: {surround: 0.0, balcony: 0.85, cellar: 0.0}
+  office:
+    base_m: 0.2
+    top_m: 0.5
+    storey_m: 3.5
+    shop_storey_m: 4.0
+    column_m: 2.7
+    pitch_m: 2.75
+    margin_m: 1.35
+    gable_column_m: 2.9
+    window_w_m: [1.7, 2.2]
+    window_h_share: 0.55
+    sill_m: 0.85
+    share: {surround: 0.0, balcony: 0.0, cellar: 0.0}
+  civic:
+    base_m: 0.7
+    top_m: 0.7
+    storey_m: 3.9
+    column_m: 3.3
+    pitch_m: 3.4
+    margin_m: 1.6
+    gable_column_m: 4.0
+    window_w_m: [1.5, 1.9]
+    window_h_share: 0.55
+    sill_m: 0.85
+    share: {surround: 0.5, balcony: 0.0, cellar: 0.4}
+  church:
+    column_m: 5.2
+    margin_m: 2.0
+    window_w_m: [1.3, 1.7]
+    share: {}
+  shed:
+    share: {}
+  open:
+    share: {}
+wide_share: 0.2
+wide_w_m: [1.9, 2.4]
+stair:
+  odd_share: 0.65
+  even_share: 0.35
+  window_m: [0.95, 1.25]
+door: {width_m: 1.45, height_m: 2.45, old_width_m: 1.6, old_height_m: 3.0, spacing_m: 17.0, min_wall_m: 3.0}
+shop: {bottom_m: 0.35, pier_m: 0.5, awning_share: 0.25, sign_m: 0.5}
+garage: {width_m: 2.5, height_m: 2.1}
+cellar: {width_m: 0.77, height_m: 0.38, bottom_m: 0.35}
+balcony:
+  width_m: [2.5, 3.0]
+  depth_m: [1.15, 1.5]
+  parapet_m: 0.95
+  min_storeys: 3
+  min_wall_m: 7.0

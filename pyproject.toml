@@ -1,0 +1,27 @@
+[project]
+name = "lod2-openings"
+version = "0.1.0"
+description = "Windows and doors by rule on the LoD2 buildings of the Bavarian survey, as CityJSON."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSES/MIT.txt"]
+dependencies = ["lxml>=5.3", "numpy>=2.0", "pyogrio>=0.10", "pyproj>=3.7", "pyyaml>=6.0", "rasterio>=1.4", "scipy>=1.17", "shapely>=2.0"]
+
+[project.optional-dependencies]
+check = ["cjvalpy>=0.4"]
+test = ["pytest>=8.3"]
+
+[project.scripts]
+lod2-openings = "lod2_openings.__main__:main"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lod2_openings"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]

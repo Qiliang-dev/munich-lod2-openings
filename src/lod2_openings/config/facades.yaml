@@ -1,0 +1,24 @@
+# Classes of buildings by the function code of the survey (AdV), the longest prefix first; which walls stand on a street and beside a shop.
+classes:
+  structure:
+    codes: ['51', '53', '31001_2463', '31001_2523', '31001_2461']
+    openings: false
+  church:
+    codes: ['31001_3041', '31001_3043', '31001_3047']
+  public:
+    codes: ['31001_3']
+  education:
+    codes: ['31001_3020']
+  business:
+    codes: ['31001_2']
+    shops: true
+  residential:
+    codes: ['31001_1']
+  default:
+    codes: []
+walls:
+  min_length_m: 2.0
+  street_probe_m: [3.0, 6.0]
+  street_landuse: [Straßenverkehr, Platz, Weg]
+  shop_reach_m: 9.0
+  on_ground_m: 1.5

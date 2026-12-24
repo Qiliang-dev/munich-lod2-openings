@@ -1,0 +1,101 @@
+{
+ "bbox": [
+  690000.0,
+  5334000.0,
+  692000.0,
+  5336000.0
+ ],
+ "inputs": {
+  "690_5334.gml": "232c75a398ec7ee81736aeb72f7eda374f88b9431f8c35cdbee18a51ff029e87",
+  "690_5334.tif": "4b263dc1c674da34498860d56629a13f36b3e58141c12d882161967d7eade67b",
+  "690_5335.tif": "43c9c81dce7a382d8ddfa6c158688f62d26c65895682c6f77e5ae71392c07ded",
+  "691_5334.tif": "ddfed9fdbe2e69e8f8143acb7f5a483f49e07b381b9f6fe4b9d52a40e02f381c",
+  "691_5335.tif": "9ef6238670aed93b1927d99082f0e772ac987878201f3db89d254894e10da4ea",
+  "tn_09162.zip": "53d097fc493520d2c044726508519187758b0db6692b550a31b50b568bceaafb",
+  "extract.geojson": "5f08d290261339e45f0582d6ad6b1a822d577daacc61c3256793c6d8f729d87f",
+  "readings.json": "f47cfcbaa618e1b792dd77aa017f82fbf6c06e55690b2ac834c023fe9dd91ff7",
+  "passages.json": "d95fd52f28a701e510748ea7b4b90d0389a7d6d48dd22fbe89db0967fa3f625c"
+ },
+ "read_from_photos": {
+  "colours": 622,
+  "walls_with_openings": 0,
+  "passages": 32
+ },
+ "layers": {
+  "base": {
+   "licence": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+   "buildings": 5497,
+   "openings": {
+    "casement2": 108954,
+    "casement3": 81906,
+    "cellar": 19789,
+    "church": 423,
+    "cross": 55721,
+    "door": 3725,
+    "door_tall": 1209,
+    "french": 22347,
+    "garage": 562,
+    "left out, not whole on their wall": 305,
+    "office": 17975,
+    "shop": 1275,
+    "stair": 2656
+   },
+   "tiles": {
+    "690_5334": {
+     "buildings": 1565,
+     "bytes": 24923737
+    },
+    "690_5335": {
+     "buildings": 940,
+     "bytes": 20466143
+    },
+    "691_5334": {
+     "buildings": 2079,
+     "bytes": 30514210
+    },
+    "691_5335": {
+     "buildings": 913,
+     "bytes": 21069444
+    }
+   }
+  },
+  "osm": {
+   "licence": "ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/",
+   "buildings": 1597,
+   "openings": {
+    "casement2": 47895,
+    "casement3": 36658,
+    "cellar": 3876,
+    "church": 80,
+    "cross": 23042,
+    "door": 1244,
+    "door_tall": 473,
+    "french": 10063,
+    "garage": 21,
+    "left out, not whole on their wall": 116,
+    "office": 3840,
+    "passage": 922,
+    "shop": 5256,
+    "stair": 1472
+   },
+   "tiles": {
+    "690_5334": {
+     "buildings": 326,
+     "bytes": 7833331
+    },
+    "690_5335": {
+     "buildings": 187,
+     "bytes": 7152115
+    },
+    "691_5334": {
+     "buildings": 827,
+     "bytes": 16488248
+    },
+    "691_5335": {
+     "buildings": 257,
+     "bytes": 8760851
+    }
+   }
+  }
+ }
+}

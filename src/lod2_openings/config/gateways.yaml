@@ -1,0 +1,32 @@
+# Mouths of passages: how wide and how high; lengths in metres. `seen`: of single ones; they come with the data here.
+kinds:
+  car:
+    piece_m: [2.2, 9.0]
+    wide_m: 3.9
+    high_m: 3.5
+    least_m: 3.0
+  foot:
+    piece_m: [1.0, 7.5]
+    wide_m: 3.0
+    high_m: 3.2
+    least_m: 2.5
+  rail:
+    piece_m: [3.0, 7.5]
+    wide_m: 4.4
+    high_m: 5.75
+    least_m: 5.75
+  tram:
+    piece_m: [3.0, 14.0]
+    wide_m: 4.4
+    high_m: 5.75
+    least_m: 5.75
+sign_m: 0.3
+look:
+  way: {side: '#d6d1c6', soffit: '#c2beb5', own: 0.45}
+  railway: {side: '#8f8c86', soffit: '#4b4a4a'}
+  foot_m: 0.6
+  arch_deep_m: 0.35
+seen:
+  high_m: {}
+  arch_m: {}
+  wide_m: {}

@@ -1,0 +1,31 @@
+# Integration roadmap: from media to industrial survey review
+
+This is a researched roadmap, not a feature claim. Each adapter should be opt-in, local, version-pinned and tested on a synthetic or explicitly permissioned dataset before commercial use. Review the licenses of code, model weights and datasets independently.
+
+| Priority | Candidate | What it adds | Acceptance check |
+|---|---|---|---|
+| P0 | [COLMAP](https://colmap.github.io/) / PyCOLMAP | Camera poses, sparse/dense reconstruction, point clouds and component coverage | Record registration count, residuals, component membership and independently measured scale references. |
+| P0 | [Open3D](https://www.open3d.org/docs/release/tutorial/pipelines/multiway_registration.html) | Multiway registration, ICP refinement, downsampling and geometric quality metrics | Confirm overlap/landmarks, publish residuals, reject unaligned or incorrectly scaled components. |
+| P0 | [ezdxf](https://ezdxf.readthedocs.io/en/stable/tutorials/getting_data.html) | Read CAD layers, blocks and entities for doors, aisles, equipment outlines and dimension references | Preserve drawing revision, units, transformed coordinates and ambiguous layer/door status. Verify against original. |
+| P1 | [Potree](https://github.com/potree/potree) | Browser rendering of large point clouds, exploration and measurement | Use a known-distance calibration before measuring; keep the deployment local. |
+| P1 | [VGGT](https://github.com/facebookresearch/vggt) | Learned depth, camera and point geometry from multiple views, a promising alternative for sparse coverage | Compare with COLMAP on held-out views; check exact code/weights terms before work use. Inferred geometry is not ground truth or guaranteed metric. |
+| P2 | [Nerfstudio Splatfacto](https://docs.nerf.studio/nerfology/methods/splat.html) | Photorealistic novel views via Gaussian splats | Validate coverage and mask artifacts; render only as an appearance layer, not a clearance model. |
+| P2 | [Open-RMF traffic editor](https://github.com/open-rmf/rmf_traffic_editor) | Build robot traffic maps from floor plans; generate simulation worlds | Ordered routes, one-way edges, transfer points, doors and resource constraints must come from authorized drawings/operations, not inferred directions. |
+
+## Architecture
+
+```text
+Private capture -> media manifest -> SfM / learned reconstruction -> component QC
+                                                        |
+Authorized CAD -> layers / dimensions / landmarks -> calibrated geometry
+                                                        |
+Business flows -> ordered route graph + evidence IDs -> offline review / report
+                                                        |
+                                      optional appearance or traffic simulation
+```
+
+The biggest bottleneck is **metric alignment and traceable route evidence**, not photorealism. Generate a review checklist for doors, clear widths/heights, aisle transitions, blind corners, ceiling fixtures, transfer points and occupancy. Record whether each was measured, drawing-derived, inferred or unobserved. Add a door object only when its position is known; record automation separately and do not infer a real open command. Actual sensor coverage, signal timing, turning envelopes and safety acceptance require engineering evidence.
+
+## Suggested first milestone
+
+Use a synthetic CAD and capture dataset to test a complete local path: image/video manifest → reconstruction → known-distance scaling → registered point cloud/CAD overlay → ordered route comparison → diagram and report with provenance. The v0.1 review module provides an evidence schema and a keyboard-steppable interface; reconstruction adapters remain planned.

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Survey Lab • Offline route review</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#101926;color:#e8eff7}
+*{box-sizing:border-box}body{margin:0}header,main{max-width:1180px;margin:auto;padding:20px}
+header{border-bottom:1px solid #405369}h1{font-size:clamp(26px,4vw,36px);margin:0}.tag{color:#8ed8de;font-size:13px;font-weight:700;letter-spacing:2px}
+.warning{background:#382b1c;border-left:4px solid #f1b85a;padding:12px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:14px}.card{background:#1b2b3c;border:1px solid #405369;border-radius:12px;padding:14px;min-width:0}h2{font-size:20px;margin-top:0}
+canvas{width:100%;height:auto;background:#111b26;border-radius:5px;border:1px solid #52677e}button,select{font:inherit;color:#f2f6f9;background:#273e53;border:1px solid #6889a0;border-radius:6px;padding:9px 13px}button:hover,select:hover{background:#35556b}button:focus-visible,select:focus-visible{outline:3px solid #f1b85a;outline-offset:3px}button:disabled{opacity:.55}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.status{border-left:4px solid #5ec6c7;padding:10px;background:#112331;min-height:110px}.waiting{border-color:#f1b85a}
+ol{padding-left:26px}li{margin:5px 0}li[aria-current="step"]{font-weight:bold;color:#8ee4e5}small,.muted{color:#b4c7d7}a{color:#9fe1f8}
+@media(max-width:850px){.grid{grid-template-columns:1fr}}
+</style></head>
+<body><header><div class="tag">SITE SURVEY LAB • LOCAL / OFFLINE</div><h1 id="title"></h1><p id="description"></p><p class="warning">Review only. Not navigation, collision checking, real sensor output, or safety validation. Example geometry is synthetic.</p></header>
+<main><div class="controls"><label for="route">Ordered route / 路线</label><select id="route"></select><button id="prev">Previous / 上一步</button><button id="next">Next / 下一步</button><button id="gate" aria-pressed="false">Simulated release / 模拟放行</button><button id="read">Read status / 读当前状态</button></div>
+<div class="grid"><section class="card"><h2>Isometric overview / 三维概览</h2><canvas id="overview" width="800" height="500" role="img" aria-label="Isometric view of layout and ordered route"></canvas>
+<h2>Front-view sketch / 前视示意</h2><canvas id="front" width="800" height="360" role="img" aria-label="Illustrative geometric view in the direction of the next route step"></canvas><p class="muted">Perspective sketch only; object visibility is not sensor visibility. Door symbols represent model features, not real interlocks.</p></section>
+<section class="card"><h2>Current review event / 当前状态</h2><div class="status" id="status" role="status" aria-live="polite" aria-atomic="true"></div><p id="readback" class="muted"></p><h2>Sequence / 顺序</h2><ol id="steps"></ol><p><small>Provenance: confirmed = author-sourced; candidate = review-only; unverified = unknown; synthetic = fictional example.</small></p><button id="export">Export review notes / 导出文本</button></section></div></main>
+<script>
+"use strict";
+const data = {"name": "Fictional training warehouse", "bounds": {"width": 24, "depth": 16}, "description": "Synthetic dimensions and route landmarks only. No actual facility.", "objects": [{"label": "Receiving", "x": 2, "z": 2, "w": 4, "d": 2, "h": 1, "provenance": "synthetic"}, {"label": "Rack A", "x": 5, "z": 7, "w": 9, "d": 1.6, "h": 4, "provenance": "synthetic"}, {"label": "Rack B", "x": 5, "z": 12, "w": 9, "d": 1.6, "h": 4, "provenance": "synthetic"}, {"label": "Transfer station", "x": 17, "z": 12, "w": 3, "d": 2, "h": 1.3, "provenance": "synthetic"}, {"label": "Roller buffer", "x": 17, "z": 7, "w": 4, "d": 1.5, "h": 1.1, "provenance": "synthetic"}, {"label": "Dispatch", "x": 18, "z": 2, "w": 4, "d": 2, "h": 1, "provenance": "synthetic"}, {"label": "Example doorway", "x": 14.8, "z": 8.2, "w": 0.5, "d": 2.6, "h": 3.6, "kind": "doorway", "provenance": "synthetic"}], "routes": [{"name": "01 · Receive → rack → transfer", "vehicle": "Example reach vehicle", "steps": [{"x": 7, "z": 3, "landmark": "Receiving approach", "action": "Review pickup location", "provenance": "synthetic"}, {"x": 16, "z": 3, "landmark": "Main corridor", "action": "Travel along corridor", "provenance": "synthetic"}, {"x": 16, "z": 9.5, "landmark": "Rack entrance", "action": "Wait for simulated release", "requires_release": true, "provenance": "synthetic"}, {"x": 8, "z": 9.5, "landmark": "Example storage bay", "action": "Review fork approach; handling not simulated", "provenance": "synthetic"}, {"x": 16, "z": 9.5, "landmark": "Rack entrance", "action": "Exit aisle in review model", "provenance": "synthetic"}, {"x": 18, "z": 10, "landmark": "Transfer station approach", "action": "Review handover", "provenance": "synthetic"}]}, {"name": "02 · Buffer → dispatch", "vehicle": "Example pallet vehicle", "steps": [{"x": 19, "z": 9.5, "landmark": "Buffer approach", "action": "Review pickup; actual signal not modeled", "provenance": "synthetic"}, {"x": 22, "z": 9.5, "landmark": "Outer corridor", "action": "Travel to dispatch corridor", "provenance": "synthetic"}, {"x": 22, "z": 4.5, "landmark": "Dispatch approach", "action": "Review destination", "provenance": "synthetic"}]}]};
+const $=id=>document.getElementById(id);
+const routeEl=$("route"), ov=$("overview"), fr=$("front");
+let index=0, stepIndex=0, released=false, history=[];
+const current=()=>data.routes[index], step=()=>current().steps[stepIndex];
+const waiting=()=>!!step().requires_release&&!released;
+function shape(ctx,points,color,stroke="#52738a"){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.fillStyle=color;ctx.fill();ctx.strokeStyle=stroke;ctx.stroke()}
+const col={synthetic:"#426d83",confirmed:"#387d69",candidate:"#9b7c42",unverified:"#826980"};
+function blocks(){return data.objects.flatMap(o=>{if(o.kind!=="doorway")return [o];let t=Math.min(.18,o.d/5),lintel=Math.min(.28,o.h/5);return [{...o,d:t,label:o.label},{...o,z:o.z+o.d-t,d:t,label:""},{...o,z:o.z+t,d:o.d-2*t,base:o.h-lintel,h:lintel,label:""}]})}
+function corners(o){let b=o.base||0,u=b+o.h;return [[o.x,b,o.z],[o.x+o.w,b,o.z],[o.x+o.w,b,o.z+o.d],[o.x,b,o.z+o.d],[o.x,u,o.z],[o.x+o.w,u,o.z],[o.x+o.w,u,o.z+o.d],[o.x,u,o.z+o.d]]}
+function drawOverview(){
+ const c=ov.getContext("2d");c.clearRect(0,0,ov.width,ov.height);
+ const w=data.bounds.width,d=data.bounds.depth,h=Math.max(1,...data.objects.map(o=>o.h)),s=Math.min(700/(w+d),395/((w+d)*.5+h));
+ const p=(x,y,z)=>[400+(x-z-(w-d)/2)*s,70+(x+z)*s*.48+(h-y)*s];
+ shape(c,[p(0,0,0),p(w,0,0),p(w,0,d),p(0,0,d)],"#233846");
+ c.strokeStyle="#304959";for(let x=0;x<=w;x+=2){c.beginPath();c.moveTo(...p(x,0,0));c.lineTo(...p(x,0,d));c.stroke()}for(let z=0;z<=d;z+=2){c.beginPath();c.moveTo(...p(0,0,z));c.lineTo(...p(w,0,z));c.stroke()}
+ blocks().sort((a,b)=>a.x+a.z-b.x-b.z).forEach(o=>{const q=corners(o).map(v=>p(...v));shape(c,[q[0],q[1],q[5],q[4]],"#304b5e");shape(c,[q[1],q[2],q[6],q[5]],"#254052");shape(c,[q[4],q[5],q[6],q[7]],col[o.provenance]);c.fillStyle="#f1f7fa";c.font="12px system-ui";let pos=p(o.x+o.w/2,(o.base||0)+o.h+.1,o.z+o.d/2);c.fillText(o.label,pos[0]-c.measureText(o.label).width/2,pos[1])});
+ for(let i=1;i<current().steps.length;i++){const a=current().steps[i-1],b=current().steps[i],q=p(a.x,.1,a.z),r=p(b.x,.1,b.z);c.strokeStyle=i<=stepIndex?"#72e1db":"#d4aa58";c.lineWidth=3;c.beginPath();c.moveTo(...q);c.lineTo(...r);c.stroke();let ang=Math.atan2(r[1]-q[1],r[0]-q[0]);c.beginPath();c.moveTo(...r);c.lineTo(r[0]-10*Math.cos(ang-.5),r[1]-10*Math.sin(ang-.5));c.moveTo(...r);c.lineTo(r[0]-10*Math.cos(ang+.5),r[1]-10*Math.sin(ang+.5));c.stroke()}
+ current().steps.forEach((a,i)=>{const q=p(a.x,.15,a.z);c.beginPath();c.arc(...q,i===stepIndex?9:5,0,Math.PI*2);c.fillStyle=i===stepIndex?"#fff":"#d4aa58";c.fill();c.fillStyle="#111";c.font="bold 10px sans-serif";c.fillText(String(i+1),q[0]-3,q[1]+3)});
+ c.lineWidth=1;
+}
+function orientation(){let a=step(),b=current().steps[stepIndex+1]||current().steps[stepIndex-1],sign=stepIndex===current().steps.length-1?-1:1,dx=(b.x-a.x)*sign,dz=(b.z-a.z)*sign,l=Math.hypot(dx,dz)||1;return {x:dx/l,z:dz/l}}
+function drawFront(){
+ const c=fr.getContext("2d"),a=step(),dir=orientation(),f=295,eye=1.5,near=.2;
+ c.clearRect(0,0,fr.width,fr.height);c.fillStyle="#1d3448";c.fillRect(0,0,800,180);c.fillStyle="#263d48";c.fillRect(0,180,800,180);c.strokeStyle="#738995";c.beginPath();c.moveTo(0,180);c.lineTo(800,180);c.stroke();
+ function transform(v){let dx=v[0]-a.x,dz=v[2]-a.z;return [dx*dir.z-dz*dir.x,v[1]-eye,dx*dir.x+dz*dir.z]}
+ function project(v){return [400+f*v[0]/v[2],180-f*v[1]/v[2]]}
+ let polys=[];const faces=[[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[4,5,6,7]];
+ for(const o of blocks()){let v=corners(o).map(transform);for(const face of faces){let pts=face.map(i=>v[i]),clipped=[];for(let i=0;i<pts.length;i++){let p=pts[i],q=pts[(i+1)%pts.length];if(p[2]>=near)clipped.push(p);if((p[2]>=near)!==(q[2]>=near)){let t=(near-p[2])/(q[2]-p[2]);clipped.push(p.map((m,j)=>m+t*(q[j]-m)))}}if(clipped.length>=3)polys.push({points:clipped.map(project),z:clipped.reduce((s,v)=>s+v[2],0)/clipped.length,color:face===faces[4]?"#577d8e":col[o.provenance]})}}
+ polys.sort((x,y)=>y.z-x.z).forEach(o=>shape(c,o.points,o.color));
+ c.strokeStyle="#82d0d5";c.beginPath();c.moveTo(390,180);c.lineTo(410,180);c.moveTo(400,170);c.lineTo(400,190);c.stroke();
+ c.fillStyle="#fff";c.font="15px system-ui";c.fillText("Illustrative view · 1.5 m example viewpoint",15,25)
+}
+function describe(){const a=step(),r=current(),b=r.steps[stepIndex+1],dir=orientation();const ahead=data.objects.filter(o=>{let dx=o.x+o.w/2-a.x,dz=o.z+o.d/2-a.z,dep=dx*dir.x+dz*dir.z,side=dx*dir.z-dz*dir.x;return dep>0&&Math.abs(side)<dep*1.3}).map(o=>o.label);return [r.vehicle+" | "+(stepIndex+1)+" / "+r.steps.length+" | "+a.landmark,"Action: "+a.action,waiting()?"WAITING: simulated release is absent.":a.requires_release?"SIMULATED RELEASE PRESENT; can proceed in the review.":b?"Next: "+b.landmark:"End of review route.","Model objects ahead (not detected by a sensor): "+(ahead.join(", ")||"none in illustrative cone"),"Provenance: "+a.provenance+". Location: X "+a.x+" m, Z "+a.z+" m."]}
+function render(record=true){
+ let lines=describe();$("status").textContent=lines.join(" · ");$("status").classList.toggle("waiting",waiting());
+ $("prev").disabled=stepIndex===0;$("next").disabled=stepIndex===current().steps.length-1||waiting();$("gate").disabled=!step().requires_release;$("gate").setAttribute("aria-pressed",String(released));$("gate").textContent=released?"Release present / 已模拟放行":"Simulated release / 模拟放行";
+ $("readback").textContent="";
+ $("steps").replaceChildren(...current().steps.map((s,i)=>{let li=document.createElement("li");li.textContent=s.landmark+" — "+s.action;if(i===stepIndex)li.setAttribute("aria-current","step");return li}));
+ if(record)history.push(lines.join(" | "));drawOverview();drawFront();
+}
+data.routes.forEach((r,i)=>{let o=document.createElement("option");o.value=i;o.textContent=r.name;routeEl.append(o)});
+$("title").textContent=data.name;$("description").textContent=data.description||"Offline review model";
+routeEl.addEventListener("change",()=>{index=Number(routeEl.value);stepIndex=0;released=false;render()});
+$("prev").addEventListener("click",()=>{if(stepIndex>0){stepIndex--;released=false;render()}});
+$("next").addEventListener("click",()=>{if(!waiting()&&stepIndex<current().steps.length-1){stepIndex++;released=false;render()}});
+$("gate").addEventListener("click",()=>{if(step().requires_release){released=!released;render()}});
+$("read").addEventListener("click",()=>{$("readback").textContent=describe().join(" · ");$("readback").tabIndex=-1;$("readback").focus()});
+$("export").addEventListener("click",()=>{const blob=new Blob(["Site Survey Lab — review only\n"+history.join("\n")],{type:"text/plain;charset=utf-8"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="survey-review.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+render();
+</script></body></html>

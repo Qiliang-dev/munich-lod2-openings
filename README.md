@@ -1,4 +1,25 @@
-# LoD2 buildings with inferred openings: Munich, old town
+# Site Survey Lab | 场勘与三维重建
+
+**An evidence-aware, local-first toolkit for site survey and robot workflow review.**
+
+This fork preserves Jingyao Zhou's original Munich LoD2 inference project (below), and adds a separate early-stage industrial survey extension. The extension includes a reproducible local media inventory, synthetic 3D layout/door examples, ordered robot-event review and a self-contained HTML builder with keyboard controls.
+
+- [Quick start and field workflow](site-survey/README.md)
+- [Synthetic example HTML (download and open)](site-survey/examples/demo.html)
+- [Prioritized open-source integration roadmap](site-survey/INTEGRATIONS.md)
+- [Original upstream repository](https://github.com/jingyaoGithub/munich-lod2-openings)
+
+```bash
+python site-survey/survey.py build site-survey/examples/demo.json --out survey-demo.html
+python -m unittest discover -s site-survey/tests
+```
+
+本 Fork 保留原作者项目，并独立增加工业现场勘测工具。当前公开示例使用虚构布局及路线；照片/视频重建、点云对齐、CAD 解析与真实传感器模拟的完整集成尚在路线图阶段。所有真实客户数据应保存在授权的本地工作空间，不提交公开仓库。
+
+**Important:** this is a review prototype, not approved robot navigation, a calibrated survey, actual sensor data or a safety system. The upstream dataset and code retain their [original licenses](LICENSE.md); the independent extension is [MIT](site-survey/LICENSE).
+
+---
+\n# LoD2 buildings with inferred openings: Munich, old town
 
 5,497 buildings on 2 x 2 km of the centre of Munich as CityJSON. The bodies are those of the Bavarian survey (LoD2). Their
 316,542 windows and doors are **placed by rule, not observed**.

@@ -41,3 +41,9 @@ The local CLI now imports one COLMAP text-model quality summary and ASCII PLY XY
 ## Suggested first milestone
 
 Use a synthetic CAD and capture dataset to test a complete local path: image/video manifest → reconstruction → known-distance scaling → registered point cloud/CAD overlay → ordered route comparison → diagram and report with provenance. The v0.1 review module provides an evidence schema and a keyboard-steppable interface; read-only geometry QC is now available; reconstruction execution and full registration adapters remain planned.
+
+## Implemented browser geometry screening (v0.3)
+
+- [SAT.js](https://github.com/jriecken/sat-js) 0.9.0, MIT, and [RBush](https://github.com/mourner/rbush) 3.0.1, MIT (bundled Quickselect ISC): local browser broad-phase index and polygon/circle overlap checks. No external API or CDN. See `browser-audit/demo.html` and executable synthetic assertions in `browser-audit/test-route.cjs`.
+- Straight swept rectangles, conservative turn circles, candidate door side margins, fixed versus moving/unknown occupancy, and single-task timing assumptions. Never interpret these as a real swept envelope, approved robot trajectory, actual gate state, measured clearance, or fleet throughput.
+- Potree, Open3D, learned geometry and ROS integration remain separate optional future adapters; do not represent these as installed merely because the workflow draws inspiration from them.

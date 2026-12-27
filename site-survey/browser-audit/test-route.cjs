@@ -1,0 +1,10 @@
+const A=require('./route-audit.js'), assert=require('node:assert/strict');
+const base={width:20,depth:20,racks:[],columns:[],pallets:[],walls:[],doors:[]};let r=A.evaluate(base,[[2,5],[12,5]],{width:2,length:2,margin:.1,speed:1,turnRate:90}); assert.equal(r.total,10); assert.equal(r.seconds.total,10); assert.equal(r.segments[0].fixed.length,0);
+const o={x1:6,x2:7,z1:5.7,z2:6.2,kind:'column',name:'test'};r=A.evaluate({...base,columns:[o]},[[2,5],[12,5]],{width:2,length:2});assert.deepEqual(r.segments[0].fixed,['test']);
+r=A.evaluate({...base,columns:[{...o,z1:6.01,z2:6.2}]},[[2,5],[12,5]],{width:2,length:2});assert.equal(r.segments[0].fixed.length,0);
+r=A.evaluate({...base,racks:[{...o,kind:'mobile'}],pallets:[{...o,kind:'pallet'}]},[[2,5],[12,5]],{width:2,length:2});assert.equal(r.segments[0].mobile.length,1);assert.equal(r.segments[0].occupancy.length,1);
+r=A.evaluate(base,[[2,5],[12,5],[12,10]],{width:2,length:2,turnRate:90,pick:3,drop:4,wait:2});assert.equal(r.turns.length,1);assert.equal(r.turns[0].angle,90);assert.equal(r.seconds.total,25);
+r=A.evaluate({...base,doors:[{id:'D',axis:'z',x:10,z1:3.5,z2:6.5,width:3,source:'synthetic'}]},[[2,5],[12,5]],{width:2,length:2,margin:.1});assert.equal(r.doors.length,1);assert.ok(Math.abs(r.doors[0].sideMargin-.4)<1e-9);
+r=A.evaluate({...base,doors:[{id:'D',axis:'z',x:10,z1:3.5,z2:6.5,width:3,source:'synthetic'}]},[[2,6.1],[12,6.1]],{width:2,length:2});assert.ok(r.doors[0].sideMargin<0);
+r=A.evaluate(base,[[.5,5],[12,5]],{width:2,length:2});assert.ok(r.segments[0].outside);
+assert.throws(()=>A.evaluate(base,[[1,2],[4,5]],{width:0,length:2})); console.log('9 route audit assertions passed');

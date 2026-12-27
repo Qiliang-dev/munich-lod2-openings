@@ -82,12 +82,21 @@ def inventory(folder, out):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="cmd", required=True)
-    for name in ("validate", "build", "inventory"):
+    for name in ("validate", "build", "inventory", "calibrate", "dxf-audit"):
         p = sub.add_parser(name); p.add_argument("input", type=Path)
         if name != "validate": p.add_argument("--out", type=Path, required=True)
     a = parser.parse_args()
     if a.cmd == "validate": validate(loads(a.input)); print("Layout valid")
     elif a.cmd == "build": build(a.input, a.out); print(f"Offline HTML: {a.out}")
-    else: print(f"Indexed {inventory(a.input, a.out)['media_count']} media files")
+    elif a.cmd == "inventory": print(f"Indexed {inventory(a.input, a.out)['media_count']} media files")
+    else:
+        if a.cmd == "calibrate":
+            from calibration import fit
+            result = fit(loads(a.input))
+        else:
+            from dxf_audit import audit
+            result = audit(a.input)
+        a.out.write_text(json.dumps(result, indent=2, ensure_ascii=False)+"\n", encoding="utf-8")
+        print(f"Review report: {a.out}")
 if __name__ == "__main__":
     main()

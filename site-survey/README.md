@@ -31,6 +31,16 @@ Keep project-specific inputs, manifests, reconstructed point clouds, drawings, a
 5. **Review flows**: list business steps in order, record route source and revision, distinguish manual transfer from robot movement, and model hold/release as a review scenario. Build a local review HTML with this tool; the synthetic demonstration is deliberately not a controller or a point-cloud renderer.
 6. **Validate**: compare with approved route waypoints, actual equipment and installation drawings, field measurements and site tests. Record blockers, exceptions and unresolved items.
 
+### CAD preparation and calibration
+
+```bash
+python site-survey/survey.py calibrate site-survey/examples/anchors.json --out calibration.json
+python -m pip install ezdxf==1.4.5
+python site-survey/survey.py dxf-audit /path/to/private/layout.dxf --out /path/to/private/dxf-audit.json
+```
+
+The calibrator fits a 2D scale, rotation and translation from at least three non-collinear paired landmarks, reporting per-anchor and optional independent holdout residuals. It does not solve full 3D registration. Never treat a zero fit residual on three synthetic points as evidence of real-world precision. The optional DXF reader inventories drawing layers/entity types, reports native unit code, and locates candidate door labels/block insertions without inventing door width, motion or physical openings.
+
 ## Layout schema (v1)
 
 `bounds` is a rectangle in metres (`width`, `depth`). Positions use X/Z with positive X right and positive Z up in plan. `objects` are axis-aligned review blocks (x,z,w,d,h, label and a provenance value). `routes` include a name, vehicle label and at least two ordered steps, each with x, z, landmark, action, provenance and optional `requires_release`. Provenance is one of `confirmed`, `candidate`, `unverified`, `synthetic`. Even `confirmed` is an annotation from the author, not independent validation. The tool will reject malformed inputs and out-of-bounds positions, but does not check collision or clearance.
@@ -49,7 +59,9 @@ Keep project-specific inputs, manifests, reconstructed point clouds, drawings, a
 - [x] Synthetic offline layout and ordered event review
 - [x] Keyboard controls and textual state summary
 - [ ] Frame quality / registration summary ingestion
-- [ ] PLY/CityJSON and DXF import with explicit calibration
+- [x] Planar landmark alignment and independent holdout residual report
+- [x] Read-only DXF layer inventory and candidate door labels
+- [ ] Full 3D point-cloud/CAD alignment and DXF block geometry import
 - [ ] Multi-vehicle handover and route revision comparison
 - [ ] Verified sensor geometry and clearance review, separately from visual estimates
 

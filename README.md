@@ -2,7 +2,7 @@
 
 **An evidence-aware, local-first toolkit for site survey and robot workflow review.**
 
-This fork preserves Jingyao Zhou's original Munich LoD2 inference project (below), and adds a separate early-stage industrial survey extension. The extension includes a reproducible local media inventory, synthetic 3D layout/door examples, ordered robot-event review and a self-contained HTML builder with keyboard controls.
+This fork preserves Jingyao Zhou's original Munich LoD2 inference project (below), and adds a separate early-stage industrial survey extension. The extension includes a reproducible local media inventory, synthetic 3D layout/door examples, ordered robot-event review and a self-contained HTML builder with keyboard controls. It now also includes selected DXF door-span transforms, route-event evidence comparison, COLMAP text-model and ASCII PLY quality reports, and independent scale/holdout checks. These are review adapters, not full 3D reconstruction or a clearance decision.
 
 - [Quick start and field workflow](site-survey/README.md)
 - [Synthetic example HTML (download and open)](site-survey/examples/demo.html)

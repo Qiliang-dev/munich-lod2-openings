@@ -76,15 +76,19 @@ def inventory(folder, out):
                     hasher.update(block)
             records.append({"relative_path": path.relative_to(root).as_posix(), "bytes": path.stat().st_size, "sha256": hasher.hexdigest()})
     result = {"schema": 1, "media_count": len(records), "files": records}
-    Path(out).write_text(json.dumps(result, indent=2, ensure_ascii=False)+"\n", encoding="utf-8")
+    Path(out).write_text(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False)+"\n", encoding="utf-8")
     return result
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="cmd", required=True)
-    for name in ("validate", "build", "inventory", "calibrate", "dxf-audit"):
+    for name in ("validate", "build", "inventory", "calibrate", "dxf-audit", "route-compare", "dxf-doors", "geometry-qc"):
         p = sub.add_parser(name); p.add_argument("input", type=Path)
         if name != "validate": p.add_argument("--out", type=Path, required=True)
+        if name == "dxf-doors": p.add_argument("--selection", type=Path, required=True)
+        if name == "geometry-qc":
+            p.add_argument("--expected-images", type=int)
+            p.add_argument("--reference", type=Path)
     a = parser.parse_args()
     if a.cmd == "validate": validate(loads(a.input)); print("Layout valid")
     elif a.cmd == "build": build(a.input, a.out); print(f"Offline HTML: {a.out}")
@@ -93,10 +97,19 @@ def main():
         if a.cmd == "calibrate":
             from calibration import fit
             result = fit(loads(a.input))
+        elif a.cmd == "route-compare":
+            from route_compare import compare
+            result = compare(loads(a.input))
+        elif a.cmd == "dxf-doors":
+            from dxf_doors import inspect_doors
+            result = inspect_doors(a.input, loads(a.selection))
+        elif a.cmd == "geometry-qc":
+            from geometry_qc import geometry_report
+            result = geometry_report(a.input, a.expected_images, loads(a.reference) if a.reference else None)
         else:
             from dxf_audit import audit
             result = audit(a.input)
-        a.out.write_text(json.dumps(result, indent=2, ensure_ascii=False)+"\n", encoding="utf-8")
+        a.out.write_text(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False)+"\n", encoding="utf-8")
         print(f"Review report: {a.out}")
 if __name__ == "__main__":
     main()

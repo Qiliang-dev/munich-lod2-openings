@@ -1,0 +1,36 @@
+{
+  "anchors": [
+    {
+      "id": "A",
+      "evidence": "Fictional independently measured 1m reference",
+      "start_xyz": [
+        0,
+        0,
+        0
+      ],
+      "end_xyz": [
+        2,
+        0,
+        0
+      ],
+      "distance_m": 1
+    }
+  ],
+  "holdout": [
+    {
+      "id": "B",
+      "evidence": "Fictional independent 2.2m check",
+      "start_xyz": [
+        0,
+        0,
+        0
+      ],
+      "end_xyz": [
+        0,
+        4,
+        0
+      ],
+      "distance_m": 2.2
+    }
+  ]
+}

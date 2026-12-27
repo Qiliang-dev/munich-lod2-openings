@@ -1,0 +1,69 @@
+{
+  "name": "Fictional route with a missing door event and reversed exit",
+  "expected": [
+    {
+      "id": "a",
+      "kind": "waypoint",
+      "provenance": "synthetic",
+      "evidence": [
+        "synthetic-plan-a"
+      ]
+    },
+    {
+      "id": "door-enter",
+      "kind": "door",
+      "from": "west",
+      "to": "east",
+      "provenance": "synthetic",
+      "evidence": [
+        "synthetic-plan-door"
+      ]
+    },
+    {
+      "id": "b",
+      "kind": "transfer",
+      "provenance": "synthetic",
+      "evidence": [
+        "synthetic-plan-b"
+      ]
+    },
+    {
+      "id": "door-exit",
+      "kind": "door",
+      "from": "east",
+      "to": "west",
+      "provenance": "synthetic",
+      "evidence": [
+        "synthetic-plan-exit"
+      ]
+    }
+  ],
+  "observed": [
+    {
+      "id": "a",
+      "kind": "waypoint",
+      "provenance": "synthetic",
+      "evidence": [
+        "synthetic-log-a"
+      ]
+    },
+    {
+      "id": "b",
+      "kind": "transfer",
+      "provenance": "synthetic",
+      "evidence": [
+        "synthetic-log-b"
+      ]
+    },
+    {
+      "id": "door-exit",
+      "kind": "door",
+      "from": "west",
+      "to": "east",
+      "provenance": "synthetic",
+      "evidence": [
+        "synthetic-log-exit"
+      ]
+    }
+  ]
+}

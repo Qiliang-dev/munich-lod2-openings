@@ -26,6 +26,18 @@ Business flows -> ordered route graph + evidence IDs -> offline review / report
 
 The biggest bottleneck is **metric alignment and traceable route evidence**, not photorealism. Generate a review checklist for doors, clear widths/heights, aisle transitions, blind corners, ceiling fixtures, transfer points and occupancy. Record whether each was measured, drawing-derived, inferred or unobserved. Add a door object only when its position is known; record automation separately and do not infer a real open command. Actual sensor coverage, signal timing, turning envelopes and safety acceptance require engineering evidence.
 
+## Implemented first checks (v0.2)
+
+The local CLI now imports one COLMAP text-model quality summary and ASCII PLY XYZ vertex bounds, estimates scale from supplied independent distance references, transforms explicit DXF LINE / INSERT spans with unit verification, and compares ordered route-event evidence. These are read-only adapters, not full reconstructions or traffic simulation. Run the synthetic examples from the [quick start](README.md#reproducible-evidence-checks-v02).
+
+## Next integration gates (not installed or implemented)
+
+- **Open3D:** select a supported Python version and compatible package from the official release documentation. Start with two explicitly overlapping synthetic clouds under a known rigid transform. Compare pre/post-registration correspondences, fitness and inlier RMSE; verify a held-out landmark that was excluded from registration. Stop if units, overlap or transform direction are unknown. This is separate from the current scale-only check; no ICP result should be treated as field accuracy without independent measurement.
+- **VGGT:** check official repository's code and checkpoint terms before downloading weights or using on work images. Run a small synthetic/public multi-view dataset with known cameras and geometry in an isolated compatible environment. Compare independent distances, held-out pose/shape errors and failed views against COLMAP; document hardware/runtime and uncertainty. No shared or client media uploads.
+- **Gaussian splatting (Nerfstudio/Splatfacto):** isolate environment; use a permitted public multi-view sample. Inspect held-out novel views, occlusion/coverage artifacts and geometric disagreement against the independent QC report. Treat output as appearance-only; a splat is not a calibrated opening or obstacle.
+- **Open-RMF traffic editor:** start with a synthetic route graph and documented door/resource metadata. Check expected order, direction, unrecognized/missing doors and explicit hold/release evidence with the existing comparator before simulation. Do not infer motion or gate signals from CAD or deploy to a vehicle. Simulation and actual safety acceptance remain separate.
+- **Potree:** select an explicitly licensed release and compatible point-cloud converter; render a synthetic cloud locally, compare known-distance landmarks with the geometry QC output, and label coordinates as native or calibrated. No internet-hosted operational cloud.
+
 ## Suggested first milestone
 
-Use a synthetic CAD and capture dataset to test a complete local path: image/video manifest → reconstruction → known-distance scaling → registered point cloud/CAD overlay → ordered route comparison → diagram and report with provenance. The v0.1 review module provides an evidence schema and a keyboard-steppable interface; reconstruction adapters remain planned.
+Use a synthetic CAD and capture dataset to test a complete local path: image/video manifest → reconstruction → known-distance scaling → registered point cloud/CAD overlay → ordered route comparison → diagram and report with provenance. The v0.1 review module provides an evidence schema and a keyboard-steppable interface; read-only geometry QC is now available; reconstruction execution and full registration adapters remain planned.

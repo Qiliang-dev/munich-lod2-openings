@@ -41,6 +41,26 @@ python site-survey/survey.py dxf-audit /path/to/private/layout.dxf --out /path/t
 
 The calibrator fits a 2D scale, rotation and translation from at least three non-collinear paired landmarks, reporting per-anchor and optional independent holdout residuals. It does not solve full 3D registration. Never treat a zero fit residual on three synthetic points as evidence of real-world precision. The optional DXF reader inventories drawing layers/entity types, reports native unit code, and locates candidate door labels/block insertions without inventing door width, motion or physical openings.
 
+
+### Reproducible evidence checks (v0.2)
+
+Create a fresh **directory outside this public checkout** (replace `/tmp/survey-lab-example` with a private/local path on Windows). All bundled examples below are fictional; no real survey data is included.
+
+```bash
+python site-survey/examples/synthetic_doors.py /tmp/survey-lab-example
+python site-survey/survey.py dxf-doors /tmp/survey-lab-example/fictional-opening.dxf --selection /tmp/survey-lab-example/fictional-opening-selection.json --out /tmp/survey-lab-example/door-report.json
+python site-survey/survey.py route-compare site-survey/examples/route-comparison.json --out /tmp/survey-lab-example/route-report.json
+python site-survey/survey.py geometry-qc site-survey/examples/synthetic-colmap --expected-images 3 --out /tmp/survey-lab-example/colmap-report.json
+python site-survey/survey.py geometry-qc site-survey/examples/synthetic-cloud.ply --reference site-survey/examples/synthetic-scale.json --out /tmp/survey-lab-example/ply-report.json
+python -m unittest discover -s site-survey/tests
+node --test site-survey/tests/review_state.test.cjs
+```
+
+- **Selected CAD opening:** pass the explicitly selected LINE handle and, when applicable, the modelspace INSERT handle containing that direct LINE; nested/array blocks are not supported. The adapter applies the INSERT matrix, header unit conversion and explicit plan rotation/translation. Identity is 0 degrees and [0,0] metres. The synthetic expected span is **3.2 m** with transformed endpoints approximately [8,21] and [4.8,21]. Supported drawing units: mm, cm, m, in, ft. For unknown units an explicit `unit_override` is mandatory (try the generator with `--unitless` in a fresh directory); known header conflicts are rejected. Door height, automation and clearance are deliberately unknown. A selected line is only a candidate drawn span, not verified clear width; no automatic door discovery.
+- **Route evidence:** expected and observed are independently supplied event arrays with unique expected occurrence IDs (give repeated visits distinct IDs), kind, provenance and evidence references. Door events include distinct `from`/`to` sides. Reports identify missing and repeated events, sequence edits, reversed adjacent edges, wrong event kinds and reversed door directions. The synthetic example omits door-enter and reverses door-exit; the report catches both. Evidence gaps are separate from sequence matches. Missing evidence does not establish that the real robot skipped a door; no actual route, signal timing or safety acceptance is inferred.
+- **Geometry QC:** read-only [COLMAP text format](https://colmap.github.io/format.html) (one model directory) and [ASCII PLY 1.0](https://sites.cc.gatech.edu/projects/large_models/ply.html) vertices. The COLMAP report lists camera/registered-image counts, optional registration fraction (supply a known image total), XYZ bounds in native coordinates, pixel reprojection and point-track consistency. The PLY report counts finite and nonfinite XYZ and reports native bounds; it does not inspect mesh connectivity. Both report unknown scale by default. An optional reference JSON supplies independently measured distances with two corresponding native XYZ endpoints and independent evidence; holdout distances are kept out of the fit and reported separately. In the synthetic scale example, fit scale is 0.5 m per unit and the holdout error is 0.2 m. This checks scale only, not registration, coverage, reconstruction accuracy, or clearance.
+- **Dependencies:** only the existing optional ezdxf requirement is needed for DXF. COLMAP and PLY report readers use Python standard library, do not launch COLMAP, and do not render or reconstruct a point cloud. Export a COLMAP model as text or PLY as ASCII externally first; binaries and disconnected component merging are not implemented. Do not copy private geometry or reports into this public checkout.
+
 ## Layout schema (v1)
 
 `bounds` is a rectangle in metres (`width`, `depth`). Positions use X/Z with positive X right and positive Z up in plan. `objects` are axis-aligned review blocks (x,z,w,d,h, label and a provenance value). `routes` include a name, vehicle label and at least two ordered steps, each with x, z, landmark, action, provenance and optional `requires_release`. Provenance is one of `confirmed`, `candidate`, `unverified`, `synthetic`. Even `confirmed` is an annotation from the author, not independent validation. The tool will reject malformed inputs and out-of-bounds positions, but does not check collision or clearance.
@@ -49,7 +69,7 @@ The calibrator fits a 2D scale, rotation and translation from at least three non
 
 - No actual robot integration, motion planning, obstacle avoidance, safety interlocks, or lidar/vision simulation.
 - The front-view sketch is geometric perspective, not a sensor output. The overview is illustrative, not a survey-grade model.
-- No built-in SfM reconstruction yet. Photo/video reconstruction remains an external workflow; point-cloud and calibrated CAD imports are planned.
+- No built-in SfM reconstruction yet. Photo/video reconstruction remains an external workflow; read-only geometry QC and selected CAD spans are available, but full metric point-cloud/CAD alignment is planned.
 - No real company or customer data. Use permissioned local datasets and keep them local.
 - The upstream project and its dataset have their own licensing; this extension's code and fictional example are MIT (see `LICENSE`).
 
@@ -58,11 +78,15 @@ The calibrator fits a 2D scale, rotation and translation from at least three non
 - [x] Local photo/video manifest; reproducible hashes
 - [x] Synthetic offline layout and ordered event review
 - [x] Keyboard controls and textual state summary
-- [ ] Frame quality / registration summary ingestion
+- [x] COLMAP text-model registration and point-track metrics; ASCII PLY XYZ quality report
+- [x] Independent measured-distance scale estimate and held-out distance check
+- [ ] Actual image/frame quality analysis and reconstruction
 - [x] Planar landmark alignment and independent holdout residual report
 - [x] Read-only DXF layer inventory and candidate door labels
-- [ ] Full 3D point-cloud/CAD alignment and DXF block geometry import
-- [ ] Multi-vehicle handover and route revision comparison
+- [x] Explicit modelspace / direct INSERT-block DXF span transform with unit checks
+- [ ] Full 3D point-cloud/CAD alignment and broader DXF geometry import
+- [x] Ordered route occurrence and door-direction evidence comparison
+- [ ] Multi-vehicle handover and traffic simulation
 - [ ] Verified sensor geometry and clearance review, separately from visual estimates
 
 Suggestions and bug reports welcome; never attach private client files to a public issue.

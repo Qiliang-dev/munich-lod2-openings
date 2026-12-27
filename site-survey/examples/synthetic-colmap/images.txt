@@ -1,0 +1,5 @@
+# Fictional poses/observations; not projected observations
+1 1 0 0 0 0 0 0 1 fictional-a.png
+12 14 7 0 0 -1
+2 1 0 0 0 0 0 1 1 fictional-b.png
+15 20 7

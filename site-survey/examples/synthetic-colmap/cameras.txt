@@ -1,0 +1,2 @@
+# Synthetic camera for format testing; not a reconstructed scene
+1 PINHOLE 640 480 500 500 320 240

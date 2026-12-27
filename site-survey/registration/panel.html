@@ -1,0 +1,30 @@
+<details id="regLab" class="reg-panel"><summary>CAD / 点云精确配准（独立地标）</summary>
+<p>选择同一现场的对应固定地标。每个点云分量独立配准；平面图只验证平面位置，不能证明绝对高度。未找到对应点前不生成实际配准结果。</p>
+<p id="regComponent" role="status"></p><div class="reg-grid">
+<label>图纸版本 / 来源<input id="regRevision" maxlength="160"></label>
+<label>加载新 CAD（DXF 或平面 JSON）<input id="regCadFile" type="file" accept=".dxf,.json"></label>
+<label>图纸单位（每原始单位 = 多少米）<input id="regUnit" type="number" step="any" min="0.000000001" placeholder="毫米 = 0.001"></label>
+<label><input id="regUnitConfirmed" type="checkbox">已核实图纸单位</label>
+<label>配准方式<select id="regMode"><option value="plan">二维 CAD：同一物理平面（至少3点）</option><option value="3d">实测三维地标（至少4个非共面点）</option></select></label>
+<label>参考审核容差（毫米，选填）<input id="regTol" type="number" min="0.001" step="any" placeholder="由现场负责人确认"></label></div>
+<p id="regCadState" role="status"></p>
+<div class="bar"><button id="regZoomIn">放大 CAD</button><button id="regZoomOut">缩小 CAD</button><button id="regResetView">全图</button><button id="regPanL">左移</button><button id="regPanR">右移</button><button id="regPanU">上移</button><button id="regPanD">下移</button><label>图层 <select id="regLayer"></select></label></div>
+<canvas id="regCanvas" tabindex="0" aria-label="CAD 平面预览及点云配准叠加，点击邻近线端点填入坐标；方向键平移，加减缩放。"></canvas>
+<p id="regSnap" role="status">可点击图纸端点或手输 CAD 原始坐标。匹配必须自行核对物理地标。</p>
+<fieldset><legend>记录一组对应点</legend><div class="reg-grid">
+<label>地标名称<input id="regName" maxlength="100" placeholder="如唯一柱角（现场编号）"></label>
+<label>角色<select id="regRole"><option value="fit">参与拟合</option><option value="holdout">独立位置校验（不参与拟合）</option></select></label>
+<label>点云点索引<input id="regPoint" type="number" min="0" step="1"></label>
+<button id="regCopyPoint">取当前测量选中的最后一个点</button>
+<label>CAD 原始 X<input id="regX" type="number" step="any"></label>
+<label>CAD 原始 Y<input id="regY" type="number" step="any"></label>
+<label>真实 Z（米，仅三维）<input id="regZ" type="number" step="any" disabled></label>
+<label>证据（照片编号、固定点说明、实测来源）<input id="regEvidence" maxlength="240" placeholder="独立位置校验须为唯一固定地标"></label></div>
+<button id="regAdd">添加对应点</button></fieldset>
+<details><summary>批量输入 CSV / 独立距离验证</summary><p>每行：名称,fit 或 holdout,索引,CAD原始X,CAD原始Y,Z米（二维留空）,证据。可使用引号包裹包含逗号的字段；批量添加不会自动拟合。</p><label for="regCsv">CSV 对应点</label><textarea id="regCsv" rows="4" placeholder="id,role,index,x,y,z,evidence"></textarea><button id="regCsvAdd">添加 CSV 表</button>
+<div class="reg-grid"><label>独立距离第一点索引<input id="regWidthA" type="number" min="0" step="1"></label><label>独立距离第二点索引<input id="regWidthB" type="number" min="0" step="1"></label><label>独立实测距离（米）<input id="regWidthM" type="number" min="0.000001" step="any"></label><label>实际测量证据<input id="regWidthEvidence" maxlength="240"></label></div><p>距离检查必须使用没有参与拟合或位置校验的另一组点。</p></details>
+<div class="reg-scroll"><table id="regRows"><caption>对应点清单（当前分量）</caption><thead><tr><th>地标</th><th>角色</th><th>点索引</th><th>CAD 坐标</th><th>证据</th><th>操作</th></tr></thead><tbody></tbody></table></div>
+<div class="bar"><button id="regRun">计算配准并叠加点云</button><button id="regClear">清空本分量对应点</button><button id="regExport">导出配准输入和报告 JSON</button><button id="regImport">导入配准记录</button><input id="regImportFile" type="file" accept=".json" hidden><button id="regDemo">运行虚构错位验证（不改现场数据）</button></div>
+<p id="regResult" role="status" aria-live="polite">尚未配准。</p><div id="regReport"></div>
+<p><small>仅用于工程辅助评审，不是安全、通道净空或现场验收证明。结果会受照片覆盖、点选择、图纸修订及现场差异影响。真实三维需独立实测高度；二维模式要求同一物理标高。导出的数据仅供授权内部人员使用。</small></p>
+</details><style>.reg-panel{background:#192d3b;border:1px solid #557489;padding:13px;border-radius:10px;margin:12px 0}.reg-panel summary{cursor:pointer;font-weight:700}.reg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px;align-items:end}.reg-panel label{display:flex;flex-direction:column;gap:3px}.reg-panel input,.reg-panel textarea,.reg-panel select{box-sizing:border-box;font:inherit;background:#20384a;color:#ecf6fb;border:1px solid #557489;border-radius:6px;padding:8px;max-width:100%}.reg-panel input[type=checkbox]{width:20px;height:20px}.reg-panel .bar{margin:8px 0}.reg-panel canvas{max-width:100%;height:380px;min-height:240px;display:block}.reg-panel table{border-collapse:collapse;font-size:14px;width:100%}.reg-panel caption{text-align:left;font-weight:bold}.reg-panel td,.reg-panel th{padding:7px;border:1px solid #48657a;text-align:left;overflow-wrap:anywhere}.reg-panel td button{font-size:13px}.reg-scroll{overflow:auto;max-height:360px}.reg-panel textarea{width:100%}.reg-panel input:focus-visible,.reg-panel textarea:focus-visible,.reg-panel select:focus-visible,.reg-panel button:focus-visible{outline:2px solid #ffd66c}.reg-panel fieldset{margin:10px 0;min-width:0}</style>

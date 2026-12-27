@@ -67,6 +67,10 @@ node --test site-survey/tests/review_state.test.cjs
 
 Open [browser-audit/demo.html](browser-audit/demo.html) locally; SAT.js and RBush are bundled and used for broad/narrow geometry screening. Adjust body dimensions and margin, review straight swept rectangles, conservative turn circles, candidate door side margins, fixed vs movable/unknown obstacles, and illustrative single-task times. Run `node site-survey/browser-audit/test-route.cjs`. The view remains a planning review, not actual motion control or a clearance certificate.
 
+## Point-cloud / CAD registration (v0.4)
+
+[Offline registration](registration/README.md) includes actual SVD estimation, DXF line/block preview, keyboard/CSV landmarks, separate position/scale/elevation checks, and [a fictional two-bay demo](registration/demo.html). It does not contain customer data or imply survey-grade accuracy.
+
 ## Layout schema (v1)
 
 `bounds` is a rectangle in metres (`width`, `depth`). Positions use X/Z with positive X right and positive Z up in plan. `objects` are axis-aligned review blocks (x,z,w,d,h, label and a provenance value). `routes` include a name, vehicle label and at least two ordered steps, each with x, z, landmark, action, provenance and optional `requires_release`. Provenance is one of `confirmed`, `candidate`, `unverified`, `synthetic`. Even `confirmed` is an annotation from the author, not independent validation. The original build command rejects malformed inputs and out-of-bounds positions; the separate browser route-envelope review provides model overlap screening, not verified clearance.

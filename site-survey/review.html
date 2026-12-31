@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Site Survey Lab • Offline route review</title>
+<title>RobotTwin Lab • Offline route review</title>
 <style>
 :root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#101926;color:#e8eff7}
 *{box-sizing:border-box}body{margin:0}header,main{max-width:1180px;margin:auto;padding:20px}
@@ -13,7 +13,7 @@ canvas{width:100%;height:auto;background:#111b26;border-radius:5px;border:1px so
 ol{padding-left:26px}li{margin:5px 0}li[aria-current="step"]{font-weight:bold;color:#8ee4e5}small,.muted{color:#b4c7d7}a{color:#9fe1f8}
 @media(max-width:850px){.grid{grid-template-columns:1fr}}
 </style></head>
-<body><header><div class="tag">SITE SURVEY LAB • LOCAL / OFFLINE</div><h1 id="title"></h1><p id="description"></p><p class="warning">Review only. Not navigation, collision checking, real sensor output, or safety validation. Example geometry is synthetic.</p></header>
+<body><header><div class="tag">ROBOT TWIN LAB • LOCAL / OFFLINE</div><h1 id="title"></h1><p id="description"></p><p class="warning">Review only. Not navigation, collision checking, real sensor output, or safety validation. Example geometry is synthetic.</p></header>
 <main><div class="controls"><label for="route">Ordered route / 路线</label><select id="route"></select><button id="prev">Previous / 上一步</button><button id="next">Next / 下一步</button><button id="gate" aria-pressed="false">Simulated release / 模拟放行</button><button id="read">Read status / 读当前状态</button></div>
 <div class="grid"><section class="card"><h2>Isometric overview / 三维概览</h2><canvas id="overview" width="800" height="500" role="img" aria-label="Isometric view of layout and ordered route"></canvas>
 <h2>Front-view sketch / 前视示意</h2><canvas id="front" width="800" height="360" role="img" aria-label="Illustrative geometric view in the direction of the next route step"></canvas><p class="muted">Perspective sketch only; object visibility is not sensor visibility. Door symbols represent model features, not real interlocks.</p></section>
@@ -68,6 +68,6 @@ $("prev").addEventListener("click",()=>{if(stepIndex>0){stepIndex--;released=fal
 $("next").addEventListener("click",()=>{if(!waiting()&&stepIndex<current().steps.length-1){stepIndex++;released=false;render()}});
 $("gate").addEventListener("click",()=>{if(step().requires_release){released=!released;render()}});
 $("read").addEventListener("click",()=>{$("readback").textContent=describe().join(" · ");$("readback").tabIndex=-1;$("readback").focus()});
-$("export").addEventListener("click",()=>{const blob=new Blob(["Site Survey Lab — review only\n"+history.join("\n")],{type:"text/plain;charset=utf-8"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="survey-review.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+$("export").addEventListener("click",()=>{const blob=new Blob(["RobotTwin Lab — review only\n"+history.join("\n")],{type:"text/plain;charset=utf-8"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="survey-review.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
 render();
 </script></body></html>

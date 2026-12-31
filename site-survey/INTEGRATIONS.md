@@ -47,3 +47,13 @@ Use a synthetic CAD and capture dataset to test a complete local path: image/vid
 - [SAT.js](https://github.com/jriecken/sat-js) 0.9.0, MIT, and [RBush](https://github.com/mourner/rbush) 3.0.1, MIT (bundled Quickselect ISC): local browser broad-phase index and polygon/circle overlap checks. No external API or CDN. See `browser-audit/demo.html` and executable synthetic assertions in `browser-audit/test-route.cjs`.
 - Straight swept rectangles, conservative turn circles, candidate door side margins, fixed versus moving/unknown occupancy, and single-task timing assumptions. Never interpret these as a real swept envelope, approved robot trajectory, actual gate state, measured clearance, or fleet throughput.
 - Potree, Open3D, learned geometry and ROS integration remain separate optional future adapters; do not represent these as installed merely because the workflow draws inspiration from them.
+
+## Implemented fictional fleet flow simulator (v0.5)
+
+[RobotTwin Lab fleet preview](fleet/index.html) compares deterministic exclusive resource scheduling to a simultaneous-demand baseline, with animated warehouse playback, queue duration, per-pair overlap metrics and JSON export. The scheduler has original implementation and no engine dependencies. Open-RMF's [traffic scheduling concepts](https://github.com/open-rmf/rmf_traffic), [traffic editor](https://github.com/open-rmf/rmf_traffic_editor) and three.js [orbital view interaction](https://github.com/mrdoob/three.js/blob/dev/docs/pages/OrbitControls.html.md) inform the conceptual design only. No RMF, ROS or three.js code is installed or bundled by this addition.
+
+Next milestone: versioned synthetic waypoint/lane graph, explicit occupancy and wait zones, then the existing geometric screening adapters. Real traffic, equipment behavior, map scale and throughput remain unverified. Distinguish an illustrative nominal rate from measured performance.
+
+Read-only telemetry evolution: offline synthetic/historical JSON/CSV replay → version-pinned VDA 5050 state/visualization adapter with validation → authorized local-network RCS/API or MQTT subscription (least privilege, optional; do not bypass VPN/network policy) → local WebSocket/UI with separate simulated/live states, map-frame calibration, timestamps, stale/offline markers and replay. No device connectivity or robot orders are implemented in v0.5. Keep real endpoints, credentials and data out of this public fork.
+
+**v0.6 implemented offline replay:** local timestamped JSON/CSV history, strict single-frame/pose checks, per-vehicle recorded/stale/unknown state, no extrapolated motion, manually supplied map transform, and offline plan trace. No API/VPN/RCS/MQTT support; future site integrations must be explicitly authorized and read-only.

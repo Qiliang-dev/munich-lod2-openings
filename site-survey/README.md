@@ -1,4 +1,4 @@
-# Site Survey Lab
+# RobotTwin Lab — Site Survey & Fleet Review
 
 An offline, evidence-aware workspace for warehouse / industrial site surveys. Its first release is intentionally small: it combines a lightweight synthetic 3D layout, route review, and a local media inventory. It is an **independent extension** of the upstream LoD2 project; LoD2 façade inference is not indoor photogrammetry.
 
@@ -70,6 +70,25 @@ Open [browser-audit/demo.html](browser-audit/demo.html) locally; SAT.js and RBus
 ## Point-cloud / CAD registration (v0.4)
 
 [Offline registration](registration/README.md) includes actual SVD estimation, DXF line/block preview, keyboard/CSV landmarks, separate position/scale/elevation checks, and [a fictional two-bay demo](registration/demo.html). It does not contain customer data or imply survey-grade accuracy.
+
+## Synthetic fleet simulator (v0.5)
+
+Open [fleet/index.html](fleet/index.html) locally (no server, external assets or account).
+Set 1–4 vehicles, jobs, speed, dwell and release interval; compare uncoordinated simultaneous demand with deterministic shared-resource reservations.
+The 3D-style orbital Canvas view, timeline, accessible fleet-state table and JSON export share one computed schedule.
+Metrics are defined in [fleet/README.md](fleet/README.md), with explicit limits: no physical collision guarantee, no real fleet adapter, no calibrated geometry.
+
+```bash
+node --test site-survey/fleet/test-fleet.cjs
+```
+
+## Offline equipment history replay (v0.6)
+
+Open [fleet/replay.html](fleet/replay.html) offline. Use the fictional sample, or import an explicitly authorized local JSON/CSV export. The viewer validates timestamps and frames, shows last known pose, cargo and action, identifies never-seen or stale data, and accepts an independently specified manual map transform. No interpolation or production connections; no file content leaves the browser. See [schema and limits](fleet/README.md#offline-history-replay-v06).
+
+```bash
+node --test site-survey/fleet/test-replay.cjs site-survey/fleet/test-replay-view.cjs
+```
 
 ## Layout schema (v1)
 
